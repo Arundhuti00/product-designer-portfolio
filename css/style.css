@@ -285,7 +285,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------- work ---------- */
 .work { padding: 96px var(--gutter) 40px; max-width: 1280px; margin: 0 auto; scroll-margin-top: 20px; }
 .section-title { text-align: center; margin: 0 0 24px; font-family: var(--font-accent); font-size: clamp(32px, 5vw, 56px); font-weight: 600; letter-spacing: 0.005em; line-height: 1.1; }
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }   /* two per row */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }   /* two per row */
 .card {
   position: relative; overflow: hidden;
   display: flex; flex-direction: column;
@@ -440,7 +440,7 @@ h1, h2, h3, h4 { font-family: var(--font-accent); font-weight: 600; }
 
 /* ---- work cards, 30% smaller on desktop (phones keep full-width cards) ---- */
 @media (min-width: 901px) {
-  .cards { width: 70%; margin-inline: auto; gap: 14px; }
+  .cards { width: 72%; margin-inline: auto; gap: 32px; }
   .card { padding: 15px 15px 0; border-radius: 20px; }
   .card-top { font-size: 12px; }
   .card-arrow { width: 16px; height: 16px; }
@@ -463,6 +463,15 @@ h1, h2, h3, h4 { font-family: var(--font-accent); font-weight: 600; }
 .caret { width: 0.8em; height: 0.8em; display: inline-block; vertical-align: -0.04em; flex: none; }
 
 /* ---- filled boxes carry no outline (home page) ---- */
-.card, .card:hover, .fact, .fact:hover { border: 0; }
-.card { box-shadow: 0 1px 3px rgba(17, 17, 18, 0.05), 0 14px 36px -18px rgba(17, 17, 18, 0.2); }   /* the lower half of a card is white, so a soft shadow keeps its edge */
-.card:hover { box-shadow: 0 26px 44px -24px rgba(17, 17, 18, 0.32); }
+.fact, .fact:hover { border: 0; }
+/* the work cards are the exception: their lower half is white, so a slight border and a soft shadow keep them off the page */
+:root { --surface-card-head: #ececee; --border-work-card: rgba(17, 17, 18, 0.075); --border-work-card-hover: rgba(17, 17, 18, 0.16); }
+.card {
+  border: 1px solid var(--border-work-card); box-shadow: 0 1px 3px rgba(17, 17, 18, 0.05), 0 14px 36px -18px rgba(17, 17, 18, 0.2);
+  /* grey text area; white behind the bottom corners, so no grey fringe shows around the picture */
+  background: linear-gradient(180deg, var(--surface-card-head) calc(100% - 48px), var(--surface-page) calc(100% - 48px));
+}
+.card:hover { border-color: var(--border-work-card-hover); box-shadow: 0 26px 44px -24px rgba(17, 17, 18, 0.32); }
+.card .card-top, .card .card-tags { color: #66666e; }   /* a touch darker, to stay readable on the deeper grey */
+.card .card-tags li + li { border-left-color: rgba(17, 17, 18, 0.15); }
+.card .card-media { margin-bottom: 0; border-top-color: rgba(17, 17, 18, 0.12); }   /* margin 0 so the border also shows along the bottom */

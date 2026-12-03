@@ -1,12 +1,12 @@
 // The background grid as large tiles that answer the cursor one at a time.
 // The tile under the pointer lifts off the grid (fill, lit top edge, soft shadow) and settles back
-// slowly, so a sweep leaves a short trail of raised tiles. A tap or click flips the tiles in a
-// wave that spreads out from that point.
+// slowly, so a sweep leaves a short trail of raised tiles. On case-study heroes a tap or click also
+// flips the tiles in a wave that spreads out from that point; the home page has that turned off.
 // The tile size is the --tile custom property (css/style.css), shared with .grid-bg.
 // Colours come from the --pixel-core / --pixel-trail / --pixel-hot custom properties on the canvas,
 // so every page (or hero) can set its own.
 
-function initPixels(hero, canvas) {
+function initPixels(hero, canvas, { tap = true } = {}) {
   if (!hero || !canvas) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ctx = canvas.getContext('2d');
@@ -66,7 +66,7 @@ function initPixels(hero, canvas) {
     wake();
   });
   hero.addEventListener('pointerleave', () => { pointer = null; wake(); });
-  hero.addEventListener('pointerdown', (e) => {
+  if (tap) hero.addEventListener('pointerdown', (e) => {
     const rect = hero.getBoundingClientRect();
     rings.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, t: 0, done: new Set() });
     wake();
@@ -120,5 +120,5 @@ function initPixels(hero, canvas) {
   }
 }
 
-initPixels(document.getElementById('hero'), document.querySelector('#hero .grid-lit'));
+initPixels(document.getElementById('hero'), document.querySelector('#hero .grid-lit'), { tap: false });
 initPixels(document.querySelector('.cs-hero-full'), document.querySelector('.cs-hero-full .grid-lit'));
