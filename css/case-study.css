@@ -387,7 +387,7 @@
 .cs-context { max-width: 58ch; margin: 0; font: normal 500 clamp(22px, 2.4vw, 30px)/1.45 var(--font-accent); letter-spacing: 0.01em; color: var(--text-body); }   /* Oswald Medium, upright */
 /* the short version: four cards that jump to the four chapters below */
 .cs-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 4px; }
-.cs-q { position: relative; display: flex; flex-direction: column; padding: 22px 22px 20px; border-top: 2px solid var(--text-primary); border-radius: 4px 4px 18px 18px; background: linear-gradient(180deg, color-mix(in srgb, var(--text-primary) 4%, transparent), transparent 70%); transition: translate 0.4s cubic-bezier(.22, 1, .36, 1), border-color 0.3s, background 0.3s; }
+.cs-q { position: relative; display: flex; flex-direction: column; padding: 22px 22px 20px; border-top: 2px solid var(--text-primary); border-radius: 4px 4px 0 0; background: linear-gradient(180deg, color-mix(in srgb, var(--text-primary) 4%, transparent), transparent 70%); transition: translate 0.4s cubic-bezier(.22, 1, .36, 1), border-color 0.3s, background 0.3s; }
 .cs-q:last-child { border-top-color: var(--accent); }
 .cs-q-n { font: normal 500 clamp(38px, 4.2vw, 54px)/1 var(--font-accent); letter-spacing: 0.01em; color: var(--accent); }
 .cs-q h3 { margin: 10px 0 8px; min-height: 2.2em; font-size: clamp(20px, 2vw, 26px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }   /* titles read as a four-line summary; the min-height keeps the bodies aligned */
@@ -498,7 +498,7 @@ body.hero-full .cs-hero-full {
   color: #fff;
 }
 .cs-hero-full .grid-bg {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
   -webkit-mask-image: none; mask-image: none;
 }
 .cs-hero-full .grid-lit { -webkit-mask-image: none; mask-image: none; }
@@ -687,3 +687,8 @@ body.hero-icon .cs-hero-full { --pixel-core: #8a5a3c; --pixel-trail: #5e3e2b; --
 .cs-cta-card .cs-psst b { color: var(--color-pink-300, #ff9ec7); font-weight: 700; }
 /* Photo Quality: the long title is set a little smaller and wider so it stays on two lines (desktop) */
 @media (min-width: 901px) { body.hero-photo .cs-hero-full h1 { max-width: none; font-size: clamp(26px, 2.9vw, 42px); } }
+
+/* ---- filled boxes carry no outline (case studies) ---- */
+.cs-split-media, .cs-stat, .cs-stage, .cs-next-card, .cs-cover.cs-cover-ph, .cs-ph, .cs-hf-ph,
+.cs-setcard, .cs-viewer, .cs-viewer.cs-viewer-attached, .cs-habits li, .cs-tablewrap { border: 0; }
+.cs-stat:hover, .cs-stage:hover, .cs-next-card:hover, .cs-ph:hover, .cs-setcard:hover, .cs-habits li:hover { border: 0; }

@@ -160,17 +160,19 @@ a { color: inherit; text-decoration: none; }
   .hero { height: 600px; min-height: 0; }
   .reveal .phrases li { padding: 0 14px; }
 }
-/* full-width grid that fades out from top to bottom */
+/* full-width grid of large tiles that fades out from top to bottom (js/pixels.js reads --tile too) */
+:root { --tile: 112px; }
+@media (max-width: 700px) { :root { --tile: 72px; } }
 .grid-bg {
   position: absolute; inset: 0;
   background-image:
     linear-gradient(var(--border-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--border-grid) 1px, transparent 1px);
-  background-size: 14px 14px;
+  background-size: var(--tile) var(--tile);
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
           mask-image: linear-gradient(180deg, #000, transparent 85%);
 }
-/* lit pixels: same size + fade as the grid, drawn on a canvas by js/pixels.js */
+/* lit tiles: same size + fade as the grid, drawn on a canvas by js/pixels.js */
 .grid-lit {
   position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
@@ -313,28 +315,22 @@ a { color: inherit; text-decoration: none; }
 }
 .card-media::before { content: ""; display: block; padding-top: 70%; }
 .card-media > span { position: absolute; inset: 0; display: grid; place-items: center; }
-/* each card's media area wears the colours of its case-study hero: a darker base with a lighter glow at the bottom right */
-.card-media { background: radial-gradient(120% 100% at 85% 100%, var(--cm-glow, transparent), var(--cm-base, var(--surface-card-media)) 60%); border-top-style: solid; border-top-color: rgba(255, 255, 255, 0.12); }
-.card--housing { --cm-base: #3f1ea2; --cm-glow: #5b27c0; }
-.card--snapp { --cm-base: #1f1f23; --cm-glow: #4a2a7a; }
-.card--icon { --cm-base: #2a2118; --cm-glow: #a8701f; }
-.card--zinara { --cm-base: #4a1430; --cm-glow: #9b3a62; }
-.card[class*="card--"] .card-media { color: rgba(255, 255, 255, 0.7); }
+.card-media { background: var(--surface-page); }
 /* a card with a real mockup: the screen bleeds off the bottom edge (the bottom ~20% is cropped on purpose) */
 .card-media .mockup {
   position: absolute; top: 36px; left: 50%; width: 82%; max-width: 420px; height: auto;
   transform: translateX(-50%);
-  filter: drop-shadow(0 -6px 18px rgba(17, 17, 18, 0.28));   /* no CSS radius: the PNG has its own rounded corners */
+  /* no shadow behind the pictures; no CSS radius either: the PNG has its own rounded corners */
   transition: transform 0.45s cubic-bezier(.2,.8,.2,1);
 }
 .card-media .mockup-pair { display: flex; gap: 4%; width: 82%; max-width: 520px; filter: none; }
-.card-media .mockup-pair img { width: 48%; height: auto; margin-top: -2.08%;   /* the phone PNGs have a 4.3% transparent strip on top; this lines the visible top up with the Housing screen */ filter: drop-shadow(0 -6px 18px rgba(17, 17, 18, 0.28)); }
-/* Icon Studio: the headline numbers in white over the dark card, with the tiles below */
+.card-media .mockup-pair img { width: 48%; height: auto; margin-top: -2.08%;   /* the phone PNGs have a 4.3% transparent strip on top; this lines the visible top up with the Housing screen */ }
+/* Icon Studio: the headline numbers as live text, with the tiles below */
 .card-media { container-type: inline-size; }
 .card-media .mockup-icons { top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 88%; max-width: 560px; text-align: center; filter: none; }
-.mockup-icons .mi-big { margin: 0; font-family: var(--font-accent); font-weight: 600; font-size: 14cqw; line-height: 1; letter-spacing: 0.005em; color: #fff; }
-.mockup-icons .mi-sub { margin: 6px 0 0; font-size: clamp(13px, 3.1cqw, 19px); color: rgba(255, 255, 255, 0.82); }
-.mockup-icons img { display: block; width: 100%; height: auto; margin-top: 7cqw; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.4)); }
+.mockup-icons .mi-big { margin: 0; font-family: var(--font-accent); font-weight: 600; font-size: 14cqw; line-height: 1; letter-spacing: 0.005em; color: var(--text-primary); }
+.mockup-icons .mi-sub { margin: 6px 0 0; font-size: clamp(13px, 3.1cqw, 19px); color: var(--text-body); }
+.mockup-icons img { display: block; width: 100%; height: auto; margin-top: 7cqw; }
 .card-media .mockup.is-phone { width: 50%; max-width: 250px; }   /* a tall phone: show its top, cropped by the bottom edge like the other cards */
 .card:hover .card-media .mockup { transform: translateX(-50%) translateY(-8px); }
 img.card-media { display: block; width: calc(100% + 44px); height: auto; min-height: 0; border: 0; background: none; object-fit: cover; }
@@ -348,7 +344,6 @@ img.card-media { display: block; width: calc(100% + 44px); height: auto; min-hei
   padding: 10px 18px; border: 1px solid var(--border-card); border-radius: 999px;
   background: var(--surface-page); font-size: 15px; font-weight: 500;
 }
-.sweet-spot { max-width: 52ch; margin: 28px auto 0; font: italic 400 clamp(20px, 2.2vw, 26px)/1.35 "Crimson Text", var(--font-serif); color: var(--text-primary); }
 
 .quote { margin: 22px 0 0; font: italic 400 20px/1.4 "Crimson Text", var(--font-serif); color: var(--text-muted); }
 .quote span { font: 500 14px var(--font-sans); font-style: normal; margin-left: 8px; }
@@ -367,7 +362,7 @@ img.card-media { display: block; width: calc(100% + 44px); height: auto; min-hei
 
 .contact { padding-bottom: 72px; }
 .contact .btn { display: inline-block; margin-top: 30px; }
-.availability { margin: 22px 0 0; color: var(--text-muted); font-size: 15px; }
+.availability { margin: 30px 0 0; color: var(--text-muted); font-size: 15px; }
 .availability a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
 .socials { list-style: none; margin: 26px 0 0; padding: 0; display: flex; justify-content: center; gap: 0; }
 .socials li { padding: 0 18px; }
@@ -463,3 +458,11 @@ h1, h2, h3, h4 { font-family: var(--font-accent); font-weight: 600; }
 .card-media .mockup-wide { top: 11cqw; width: 80%; max-width: 440px; }   /* a wide desktop-and-phone mockup, bleeding off the bottom */
 .card--soon:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (min-width: 901px) { .card-soon { font-size: 11px; padding: 2px 9px; } }
+
+/* carets: the only direction icon on the site (back, read on, open) */
+.caret { width: 0.8em; height: 0.8em; display: inline-block; vertical-align: -0.04em; flex: none; }
+
+/* ---- filled boxes carry no outline (home page) ---- */
+.card, .card:hover, .fact, .fact:hover { border: 0; }
+.card { box-shadow: 0 1px 3px rgba(17, 17, 18, 0.05), 0 14px 36px -18px rgba(17, 17, 18, 0.2); }   /* the lower half of a card is white, so a soft shadow keeps its edge */
+.card:hover { box-shadow: 0 26px 44px -24px rgba(17, 17, 18, 0.32); }
