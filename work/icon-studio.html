@@ -7,237 +7,267 @@
   <meta name="description" content="I built a Claude skill that turns a style and an icon list into a consistent icon set, then used it to make three libraries in three very different styles.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital@1&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=54">
-  <link rel="stylesheet" href="../css/case-study.css?v=96">
-  <script src="../js/transitions.js?v=1"></script>
-  <script src="../js/hero-full.js?v=1" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Mulish:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=56">
+  <link rel="stylesheet" href="../css/case-study-v4.css?v=35">
+  <script src="../js/transitions.js?v=5"></script>
+  <script src="../js/countup.js?v=3"></script>
+  <script src="../js/cs4.js?v=12" defer></script>
 </head>
-<body class="cs-page hero-full hero-icon">
-  <header class="nav">
-    <a class="brand" href="../index.html">Arundhuti</a>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
-    <nav id="site-nav">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#about">About</a>
-      <a href="../index.html#contact">Contact</a>
-    </nav>
+<body class="kb-page">
+  <header class="kb-nav" aria-label="Primary">
+    <div class="kb-nav__inner">
+      <a class="kb-nav__brand" href="../index.html">Arundhuti</a>
+      <nav class="kb-nav__pill" aria-label="Site">
+        <a class="is-active" href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <!-- Hero: full-bleed, same build as the Housing.com and Snapp pages; the three libraries fan out on the right -->
-    <section class="cs-hero-full" id="top">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <canvas class="grid-lit" aria-hidden="true"></canvas>
-      <a class="cs-back-light" href="../index.html#work"><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> My Work</a>
-      <div class="cs-hf-grid">
-        <div class="cs-hf-left">
-          <p class="cs-eyebrow cs-rise" style="--d:90ms"><i class="cs-dot" aria-hidden="true"></i>Claude skill <span>|</span> AI workflow <span>|</span> Design systems</p>
-          <h1 class="cs-rise" style="--d:260ms">Icon Studio: A Skill That Builds Icon Libraries</h1>
-          <p class="cs-lede cs-rise" style="--d:620ms">I built a Claude skill that turns a style and an icon list into a consistent icon set, then used it to make three libraries in three very different styles.</p>
-          <div class="cs-hf-actions cs-rise" style="--d:820ms">
-            <a class="cs-hf-btn" href="#setting">Read the story <i aria-hidden="true"><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></i></a>
-            <a class="cs-hf-btn" href="https://github.com/Arundhuti00/icon-studio" target="_blank" rel="noopener" data-cat="The skill itself. Open source. I checked: no fish."><svg class="gh-mark" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
-          </div>
-        </div>
-        <div class="cs-hf-media cs-hf-stack" data-cat="Three libraries, one skill. Same rules file, different styles.">
-          <img class="cs-stack-1" src="../assets/icon-studio/hero-celestial.png" alt="Celestial Glass: soft gradient icons in brown and blue" width="1000" height="392">
-          <img class="cs-stack-2" src="../assets/icon-studio/hero-travel.png" alt="Travel Ink: hand-drawn ink line icons" width="1000" height="392">
-          <img class="cs-stack-3" src="../assets/icon-studio/hero-restaurant.png" alt="Restaurant Folk: flat two-tone folk icons" width="1000" height="392">
-        </div>
-      </div>
-    </section>
-    <!-- project facts, just under the hero -->
-    <section class="cs-hero-facts">
-      <dl class="cs-meta">
-        <div><dt>Role</dt><dd>Solo</dd></div>
-        <div><dt>Timeline</dt><dd>4 days, Oct 2026</dd></div>
-        <div><dt>Tools</dt><dd>Claude, Node, Figma, GitHub</dd></div>
-        <div><dt>Output</dt><dd>282 icons, 3 libraries</dd></div>
-      </dl>
-    </section>
-
-    <!-- The setting: where the project started -->
-    <section class="cs-section" id="setting">
-      <p class="cs-context" data-cat="The tenth icon. Always the tenth.">&ldquo;By the tenth icon, the family no longer looks like one person drew it.&rdquo;</p>
-    </section>
-
-    <!-- The short version: four cards that jump to the four chapters -->
-    <section class="cs-section">
-      <p class="cs-kicker">The short version</p>
-      <div class="cs-quick" data-cat="The short version. Tap a card to jump to that chapter.">
-        <a class="cs-q" href="#problem"><span class="cs-q-n" aria-hidden="true">01</span><h3>Icons never match, and AI makes it worse.</h3><p>Packs, plugins and stock sites each draw differently, and AI invents a new stroke and size with every icon.</p><span class="cs-q-go">The problem <i aria-hidden="true"><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></i></span></a>
-        <a class="cs-q" href="#solution"><span class="cs-q-n" aria-hidden="true">02</span><h3>Make the rules the product.</h3><p>A Claude skill locks every style decision in one rules file and checks each icon against it before it ships.</p><span class="cs-q-go">The solution <i aria-hidden="true"><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></i></span></a>
-        <a class="cs-q" href="#process"><span class="cs-q-n" aria-hidden="true">03</span><h3>Three styles to stress-test it.</h3><p>Folk, ink and glass: 282 icons, each style pushing me to fix the system, not just the icons.</p><span class="cs-q-go">The process <i aria-hidden="true"><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></i></span></a>
-        <a class="cs-q" href="#outcome"><span class="cs-q-n" aria-hidden="true">04</span><h3>One skill, as many libraries as you like.</h3><p>Only the rules file changes between sets. It's open source, with install steps and all three sets as examples.</p><span class="cs-q-go">The outcome <i aria-hidden="true"><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></i></span></a>
-      </div>
-    </section>
-
-    <!-- 01 Problem -->
-    <section class="cs-section cs-chapter" id="problem">
-      <p class="cs-kicker">01 &middot; Problem</p>
-      <h2 class="cs-two">Designers need icons that match.<br>Almost nothing on offer does.</h2>
-      <p class="cs-body">A designer pulls icons from many places: packs, plugins, stock sites, one-off downloads. Put together, they never match: different strokes, different detail, different sizes. Only a few open-source libraries get this right, and they rarely fit the style of your own product.</p>
-
-      <div class="cs-problem-2" data-cat="Hallucinated icons. I once hallucinated a mouse. It was a sock.">
-        <p class="cs-kicker">And AI doesn't fix it</p>
-        <p class="cs-body">Ask an AI for &ldquo;icons in this style&rdquo; and it hallucinates: every icon invents its own stroke, detail and size. By the tenth icon, the family no longer looks like one person drew it. Better prompts don't fix this. Consistency has to be built into the process.</p>
-      </div>
-    </section>
-
-    <!-- 02 Solution -->
-    <section class="cs-section cs-chapter" id="solution">
-      <p class="cs-kicker">02 &middot; Solution</p>
-      <h2 class="cs-one">Make the rules the product.</h2>
-      <p class="cs-body">icon-studio is a Claude skill that writes every style decision into one locked rules file and checks each icon against it before it ships, so the AI can't improvise its way off-style.</p>
-
-      <div class="cs-insight cs-hl" data-cat="The one rule that holds the whole library up.">
-        <p class="cs-kicker">The critical rule</p>
-        <h2>Anchors first.</h2>
-        <p>Four of the hardest icons are drawn and approved before the rules lock.</p>
-      </div>
-
-      <ul class="cs-rules3">
-        <li><h3>One rules file.</h3><p>Grid, stroke, palette and shape budget live in one place. No icon gets an exception.</p></li>
-        <li><h3>Automatic checks.</h3><p>A script lints every icon, and contact sheets show each one at 16 px and in silhouette.</p></li>
-        <li><h3>Ready for Figma.</h3><p>A preview page with copy per icon and &ldquo;Copy all&rdquo;, which pastes into Figma as named frames.</p></li>
-      </ul>
-
-      <figure class="cs-wf" aria-label="icon-studio workflow: two review gates">
-        <ol>
-          <li><small>Input</small><span>Style + icon list</span></li>
-          <li><small>Step 1</small><span>Draw the 4 anchors</span></li>
-          <li class="is-gate"><small>Gate A</small><span>Check anchors against the references</span></li>
-          <li><small>Step 2</small><span>Rules lock</span></li>
-          <li><small>Step 3</small><span>Draw in batches</span></li>
-          <li><small>Step 4</small><span>Lint + contact sheets</span></li>
-          <li class="is-gate"><small>Gate B</small><span>Check every batch</span></li>
-          <li><small>Ship</small><span>SVG + PNG + preview page</span></li>
-        </ol>
-        <figcaption class="cs-caption">Rules lock only after the anchors pass; every batch is checked before it ships.</figcaption>
-      </figure>
-    </section>
-
-    <!-- 03 Process -->
-    <section class="cs-section cs-chapter" id="process">
-      <p class="cs-kicker">03 &middot; Process</p>
-      <h2 class="cs-one">Three styles to stress-test it.</h2>
-      <p class="cs-body">I ran the skill on three very different styles. Each one pushed me to fix the system, not just the icons.</p>
-      <div class="cs-explore" id="live" data-cat="Three libraries, one view. Scroll it. I dare you.">
-        <div class="cs-setcards">
-        <article class="cs-setcard">
-          <span class="cs-setcard-img"><img src="https://arundhuti00.github.io/icon-studio/examples/restaurant-folk-icons/preview.png" alt="Restaurant Folk Icons preview" loading="lazy" onerror="this.parentNode.remove()"></span>
-          <span class="cs-setcard-body">
-            <span class="cs-setcard-name">Restaurant Folk Icons</span>
-            <span class="cs-setcard-meta"><span>128 icons</span><span>Flat two-tone folk</span></span>
-            <span class="cs-setcard-line">The first pass came out as illustrations, with sparkles, shadows and tilt. I capped each icon at 12 shapes and two tones so it reads as an icon.</span>
-          </span>
-        </article>
-        <article class="cs-setcard">
-          <span class="cs-setcard-img"><img src="https://arundhuti00.github.io/icon-studio/examples/travel-ink-icons/preview.png" alt="Travel Ink preview" loading="lazy" onerror="this.parentNode.remove()"></span>
-          <span class="cs-setcard-body">
-            <span class="cs-setcard-name">Travel Ink</span>
-            <span class="cs-setcard-meta"><span>90 icons</span><span>Hand-drawn ink line</span></span>
-            <span class="cs-setcard-line">Icons are drawn clean on the grid, then a script adds the hand-drawn wobble, so the line stays consistent and editable.</span>
-          </span>
-        </article>
-        <article class="cs-setcard">
-          <span class="cs-setcard-img"><img src="https://arundhuti00.github.io/icon-studio/examples/celestial-glass-icons/preview.png" alt="Celestial Glass preview" loading="lazy" onerror="this.parentNode.remove()"></span>
-          <span class="cs-setcard-body">
-            <span class="cs-setcard-name">Celestial Glass</span>
-            <span class="cs-setcard-meta"><span>64 icons</span><span>Gradients and grain</span></span>
-            <span class="cs-setcard-line">I cut the palette to brown and blue only, then added soft gradients and grain so it feels like glass and ceramic.</span>
-          </span>
-        </article>
-        </div>
-
-        <div class="cs-viewer cs-viewer-attached">
-          <div class="cs-viewer-bar">
-            <div class="cs-tabs" role="tablist" aria-label="Icon sets">
-              <button type="button" role="tab" aria-selected="true" data-src="https://arundhuti00.github.io/icon-studio/examples/restaurant-folk-icons/">Restaurant <small>128</small></button>
-              <button type="button" role="tab" aria-selected="false" data-src="https://arundhuti00.github.io/icon-studio/examples/travel-ink-icons/">Travel <small>90</small></button>
-              <button type="button" role="tab" aria-selected="false" data-src="https://arundhuti00.github.io/icon-studio/examples/celestial-glass-icons/">Celestial <small>64</small></button>
+    <!-- Hero: the three libraries fanned on a dot halo, and the project in one line -->
+    <section class="kb-hero" aria-label="Icon Studio case study">
+      <div class="kb-hero__container">
+        <div class="kb-hero__inner">
+          <div class="kb-hero__media" data-cat="Three libraries, one skill. Same rules file, different styles.">
+            <canvas class="kb-hero__mosaic" aria-hidden="true"></canvas>
+            <div class="kb-stack">
+              <img src="../assets/icon-studio/preview-restaurant-folk.png" alt="Restaurant Folk Icons: flat two-tone folk icons, such as a burger, a cocktail and a croissant" width="1512" height="592">
+              <img src="../assets/icon-studio/preview-travel-ink.png" alt="Travel Ink: hand-drawn ink line icons, such as a plane, a bus and a camera" width="1512" height="592">
+              <img src="../assets/icon-studio/preview-celestial-glass.png" alt="Celestial Glass: soft gradient icons in brown and blue, such as an alien, a planet and a rocket" width="1512" height="592">
             </div>
-            <a class="cs-viewer-open" id="viewer-open" href="https://arundhuti00.github.io/icon-studio/examples/restaurant-folk-icons/" target="_blank" rel="noopener">Open in a new tab <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
           </div>
-          <div class="cs-viewer-stage">
-            <p class="cs-viewer-loading">Loading the live preview&hellip;</p>
-            <iframe id="viewer-frame" title="Live icon library preview" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <div class="kb-hero__text">
+            <div class="kb-hero__client">
+              <span class="kb-hero__logo kb-hero__logo--mark" aria-hidden="true"></span>
+              <p><span class="kb-hero__role">Claude skill</span> <span class="kb-hero__at">·</span> <span class="kb-hero__role">AI workflow</span> <span class="kb-hero__at">·</span> <span class="kb-hero__org">Design systems</span></p>
+            </div>
+            <div class="kb-hero__copy">
+              <p class="kb-hero__summary">I built a Claude skill that turns a style and an icon list into a consistent icon set, then used it to make three libraries in three very different styles.</p>
+              <h1 class="kb-hero__title">Icon Studio: <span class="kb-grad">A Skill That Builds Icon Libraries</span></h1>
+              <dl class="kb-hero__meta" aria-label="Project meta">
+                <div><dt>Role</dt><dd>Solo</dd></div>
+                <div><dt>Timeline</dt><dd>4 days, Oct 2026</dd></div>
+                <div><dt>Tools</dt><dd>Claude, Node, Figma, GitHub</dd></div>
+                <div><dt>Output</dt><dd>282 icons, 3 libraries</dd></div>
+              </dl>
+              <div class="kb-hero__actions">
+                <a class="kb-pill is-dark" href="https://github.com/Arundhuti00/icon-studio" target="_blank" rel="noopener" data-cat="The skill itself. Open source. I checked: no fish."><svg class="kb-gh" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-
-      <h3 class="cs-sub">How I worked with the AI</h3>
-      <ol class="cs-habits">
-        <li><h3>Fix the rule, not the icon.</h3><p>A croissant took three redraws, so I added a rule: every shade follows the object's own edges. It now applies to every set.</p></li>
-        <li><h3>Review renders, not code.</h3><p>I caught a burger patty that vanished from the page because of a build bug. No automated check had flagged it.</p></li>
-        <li><h3>Feed lessons back into the skill.</h3><p>The layering rule, the preview page and Figma &ldquo;Copy all&rdquo; all came from using the skill on real sets.</p></li>
-      </ol>
     </section>
 
-    <!-- 04 Outcome -->
-    <section class="cs-section cs-chapter" id="outcome">
-      <p class="cs-kicker">04 &middot; Outcome</p>
-      <h2>One skill, as many libraries as you want to build.</h2>
-      <p class="cs-body">All three libraries here came from the same skill; only the rules file changed between them. Give it a different style and it builds a different library, as many as you need. The skill is open source, with a README, install steps and the three sets as examples.</p>
-
-      <aside class="cs-cta-card" data-cat="Go on. Install it. Make me an icon of a fish.">
-        <h3>Use icon-studio in your own Claude</h3>
-        <p>Give it a style and an icon list, and it builds a consistent set you can paste into Figma.</p>
-        <p class="cs-psst"><b>Psst&hellip;</b> you know that one perfect icon you found, with nothing else in its style? Hand it over and icon-studio draws the rest of the set to match.</p>
-        <a class="btn btn-primary btn-gh" href="https://github.com/Arundhuti00/icon-studio" target="_blank" rel="noopener"><svg class="gh-mark" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Get the skill on GitHub</a>
-        <small>MIT licence &middot; Works in Claude.ai and Claude Code</small>
-      </aside>
-
-      <p class="cs-feedback" data-cat="Be kind. She reads every single one.">Tried icon-studio? I'd love to hear how you found it: what worked, what didn't, and what you'd build with it. <a class="cs-inline" href="mailto:ad.arundhuti@gmail.com?subject=icon-studio%20feedback">Share your feedback <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></p>
-    </section>
-
-    <!-- Up next -->
-    <section class="cs-next">
-      <p class="cs-kicker">Up next</p>
-      <a class="cs-next-card" href="photo-quality.html" data-cat="Back to the start: blurry photos.">
-        <span>Photo Quality Pipeline</span>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
-      <div class="cs-cta">
-        <a class="btn btn-secondary" href="../index.html#work">Back to all work</a>
-        <a class="btn btn-primary" href="mailto:ad.arundhuti@gmail.com" data-cat="Say hi. I'll supervise.">Let's connect</a>
+    <!-- Lead statement: where the project started -->
+    <section class="kb-lead" id="setting" aria-label="The setting">
+      <div class="kb-lead__inner">
+        <h2 class="kb-lead__statement kb-grad" data-cat="The tenth icon. Always the tenth.">&ldquo;By the tenth icon, the family no longer looks like one person drew it.&rdquo;</h2>
       </div>
     </section>
+
+    <div class="kb-case">
+      <div class="kb-content">
+
+        <!-- The short version -->
+        <section class="kb-section kb-short" aria-label="The short version">
+          <p class="kb-label">The short version</p>
+          <div class="kb-steps" data-cat="The short version. Tap a card to jump to that chapter.">
+            <a class="kb-step is-lead" href="#problem"><span class="kb-step__num">01</span><span class="kb-step__title">Icons never match, and AI makes it worse.</span><span class="kb-step__desc">Packs, plugins and stock sites each draw differently.</span><span class="kb-step__go">The problem</span></a>
+            <a class="kb-step" href="#solution"><span class="kb-step__num">02</span><span class="kb-step__title">Make the rules the product.</span><span class="kb-step__desc">A Claude skill locks every style decision in one rules file and checks each icon against it before it ships.</span><span class="kb-step__go">The solution</span></a>
+            <a class="kb-step" href="#process"><span class="kb-step__num">03</span><span class="kb-step__title">Three styles to stress-test it.</span><span class="kb-step__desc">Each style pushed me to fix the system, not just the icons.</span><span class="kb-step__go">The process</span></a>
+            <a class="kb-step" href="#outcome"><span class="kb-step__num">04</span><span class="kb-step__title">One skill, as many libraries as you like.</span><span class="kb-step__desc">Only the rules file changes between sets. It's open source, with install steps and all three sets as examples.</span><span class="kb-step__go">The outcome</span></a>
+          </div>
+        </section>
+
+        <!-- 01 · Problem -->
+        <section class="kb-section" id="problem" data-toc="The problem">
+          <div class="kb-prose">
+            <h2 class="kb-title">Designers need icons that match. Almost nothing on offer does.</h2>
+            <p class="kb-text">A designer pulls icons from many places: packs, plugins, stock sites, one-off downloads. Put together, they never match: different strokes, different detail, different sizes. Only a few open-source libraries get this right, and they rarely fit the style of your own product.</p>
+          </div>
+          <div class="kb-sub" data-cat="Hallucinated icons. I once hallucinated a mouse. It was a sock.">
+            <p class="kb-label">And AI doesn't fix it</p>
+            <h3 class="kb-subtitle">Ask an AI for &ldquo;icons in this style&rdquo; and it hallucinates.</h3>
+          </div>
+        </section>
+
+        <!-- 02 · Solution -->
+        <section class="kb-section kb-section--feature" id="solution" data-toc="The solution">
+          <div class="kb-prose">
+            <h2 class="kb-title kb-grad">So I made the rules the product.</h2>
+            <p class="kb-text">icon-studio is a Claude skill that writes every style decision into one locked rules file and checks each icon against it before it ships, so the AI can't improvise its way off-style.</p>
+          </div>
+          <div class="kb-impact" data-cat="The one rule that holds the whole library up.">
+            <p class="kb-impact__text">The critical rule</p>
+            <h3 class="kb-impact__title">Anchors first.</h3>
+            <div class="kb-impact__body"><p>Four of the hardest icons are drawn and approved before the rules lock.</p></div>
+          </div>
+          <ul class="kb-grid kb-grid--3 kb-mid kb-points">
+            <li class="kb-card kb-point"><h4>One rules file.</h4><p>Grid, stroke, palette and shape budget live in one place. No icon gets an exception.</p></li>
+            <li class="kb-card kb-point"><h4>Automatic checks.</h4><p>A script lints every icon, and contact sheets show each one at 16 px and in silhouette.</p></li>
+            <li class="kb-card kb-point"><h4>Ready for Figma.</h4><p>A preview page with copy per icon and &ldquo;Copy all&rdquo;, which pastes into Figma as named frames.</p></li>
+          </ul>
+
+          <div class="kb-sub">
+            <p class="kb-label">The workflow</p>
+            <h3 class="kb-subtitle">Two review gates</h3>
+          </div>
+          <figure class="kb-wf kb-wide" aria-label="icon-studio workflow: two review gates">
+            <ol>
+              <li><small>Input</small><span>Style + icon list</span></li>
+              <li><small>Step 1</small><span>Draw the 4 anchors</span></li>
+              <li class="is-gate"><small>Gate A</small><span>Check anchors against the references</span></li>
+              <li><small>Step 2</small><span>Rules lock</span></li>
+              <li><small>Step 3</small><span>Draw in batches</span></li>
+              <li><small>Step 4</small><span>Lint + contact sheets</span></li>
+              <li class="is-gate"><small>Gate B</small><span>Check every batch</span></li>
+              <li><small>Ship</small><span>SVG + PNG + preview page</span></li>
+            </ol>
+            <figcaption class="kb-cap"><span>Rules lock only after the anchors pass; every batch is checked before it ships.</span></figcaption>
+          </figure>
+        </section>
+
+        <!-- 03 · Process -->
+        <section class="kb-section" id="process" data-toc="The process">
+          <div class="kb-prose">
+            <h2 class="kb-title">Three styles to stress-test it.</h2>
+            <p class="kb-text">I ran the skill on three very different styles. Each one pushed me to fix the system, not just the icons.</p>
+          </div>
+
+          <div class="kb-sets kb-wide">
+            <figure class="kb-set">
+              <div class="kb-frame kb-frame--pad" style="--pad-bg: #f4eedc"><img src="../assets/icon-studio/preview-restaurant-folk.png" alt="Restaurant Folk Icons: 24 flat two-tone folk icons, including an air conditioner, a beer mug, a burger, a credit card, a chef's hat, a cocktail and a croissant" width="1512" height="592" loading="lazy"></div>
+              <figcaption class="kb-cap"><b>Restaurant Folk Icons</b><span>128 icons &middot; Flat two-tone folk</span></figcaption>
+              <p class="kb-text">The first pass came out as illustrations, with sparkles, shadows and tilt. I capped each icon at 12 shapes and two tones so it reads as an icon.</p>
+            </figure>
+            <figure class="kb-set">
+              <div class="kb-frame kb-frame--pad" style="--pad-bg: #f5f5f5"><img src="../assets/icon-studio/preview-travel-ink.png" alt="Travel Ink: 24 hand-drawn ink line icons with green and orange fills, including a plane, a backpack, a beach umbrella, a bus, a cable car, a camera and an alarm clock" width="1512" height="592" loading="lazy"></div>
+              <figcaption class="kb-cap"><b>Travel Ink</b><span>90 icons &middot; Hand-drawn ink line</span></figcaption>
+              <p class="kb-text">Icons are drawn clean on the grid, then a script adds the hand-drawn wobble, so the line stays consistent and editable.</p>
+            </figure>
+            <figure class="kb-set">
+              <div class="kb-frame kb-frame--pad" style="--pad-bg: #f5f5f5"><img src="../assets/icon-studio/preview-celestial-glass.png" alt="Celestial Glass: 24 grainy gradient icons in brown and blue, including an alien, an astronaut, a comet, a crescent moon, the Earth, a jetpack and a lunar lander" width="1512" height="592" loading="lazy"></div>
+              <figcaption class="kb-cap"><b>Celestial Glass</b><span>64 icons &middot; Gradients and grain</span></figcaption>
+              <p class="kb-text">I cut the palette to brown and blue only, then added soft gradients and grain so it feels like glass and ceramic.</p>
+            </figure>
+          </div>
+
+          <div class="kb-sub">
+            <p class="kb-label">Live preview</p>
+            <h3 class="kb-subtitle">All 282 icons, as the skill ships them</h3>
+          </div>
+          <div class="kb-viewer kb-wide" id="live" data-cat="Three libraries, one view. Scroll it. I dare you.">
+            <div class="kb-viewer__bar">
+              <div class="kb-tabs" role="tablist" aria-label="Icon sets">
+                <button type="button" role="tab" aria-selected="true" data-src="https://arundhuti00.github.io/icon-studio/examples/restaurant-folk-icons/">Restaurant <small>128</small></button>
+                <button type="button" role="tab" aria-selected="false" data-src="https://arundhuti00.github.io/icon-studio/examples/travel-ink-icons/">Travel <small>90</small></button>
+                <button type="button" role="tab" aria-selected="false" data-src="https://arundhuti00.github.io/icon-studio/examples/celestial-glass-icons/">Celestial <small>64</small></button>
+              </div>
+              <a class="kb-viewer__open" id="viewer-open" href="https://arundhuti00.github.io/icon-studio/examples/restaurant-folk-icons/" target="_blank" rel="noopener">Open in a new tab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+            </div>
+            <div class="kb-viewer__stage kb-frame">
+              <p class="kb-viewer__loading">Loading the live preview&hellip;</p>
+              <iframe id="viewer-frame" title="Live icon library preview" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            </div>
+          </div>
+
+          <div class="kb-sub">
+            <h3 class="kb-subtitle">How I worked with the AI</h3>
+          </div>
+          <ol class="kb-grid kb-grid--3 kb-mid kb-points">
+            <li class="kb-card kb-point"><span class="kb-point__n">01</span><h4>Fix the rule, not the icon.</h4><p>A croissant took three redraws, so I added a rule: every shade follows the object's own edges. It now applies to every set.</p></li>
+            <li class="kb-card kb-point"><span class="kb-point__n">02</span><h4>Review renders, not code.</h4><p>I caught a burger patty that vanished from the page because of a build bug. No automated check had flagged it.</p></li>
+            <li class="kb-card kb-point"><span class="kb-point__n">03</span><h4>Feed lessons back into the skill.</h4><p>The layering rule, the preview page and Figma &ldquo;Copy all&rdquo; all came from using the skill on real sets.</p></li>
+          </ol>
+        </section>
+
+        <!-- 04 · Outcome -->
+        <section class="kb-section" id="outcome" data-toc="The outcome">
+          <div class="kb-prose">
+            <h2 class="kb-title">One skill, as many libraries as you want to build.</h2>
+            <p class="kb-text">All three libraries here came from the same skill; only the rules file changed between them. Give it a different style and it builds a different library, as many as you need. The skill is open source, with a README, install steps and the three sets as examples.</p>
+          </div>
+          <aside class="kb-impact kb-cta" data-cat="Go on. Install it. Make me an icon of a fish.">
+            <p class="kb-impact__text">Open source &middot; MIT licence</p>
+            <h3 class="kb-impact__title">Use icon-studio in your own Claude</h3>
+            <div class="kb-impact__body">
+              <p>Give it a style and an icon list, and it builds a consistent set you can paste into Figma.</p>
+              <p class="kb-cta__psst"><b>Psst&hellip;</b> you know that one perfect icon you found, with nothing else in its style? Hand it over and icon-studio draws the rest of the set to match.</p>
+            </div>
+            <a class="kb-pill kb-cta__btn" href="https://github.com/Arundhuti00/icon-studio" target="_blank" rel="noopener"><svg class="kb-gh" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get the skill on GitHub</a>
+            <p class="kb-cta__small">Works in Claude.ai and Claude Code</p>
+          </aside>
+          <p class="kb-text kb-feedback" data-cat="Be kind. She reads every single one.">Tried icon-studio? I'd love to hear how you found it: what worked, what didn't, and what you'd build with it. <a href="mailto:ad.arundhuti@gmail.com?subject=icon-studio%20feedback">Share your feedback</a></p>
+        </section>
+
+        <!-- Up next -->
+        <section class="kb-next" aria-label="Next projects">
+          <p class="kb-label">Up next</p>
+          <div class="kb-next__row kb-wide">
+            <a class="kb-proj" href="photo-quality.html" data-cat="Next: blurry listing photos, untangled.">
+              <div class="kb-proj__media kb-proj__media--tablet"><img src="../assets/housing/hero-mockup.png" alt="" width="1556" height="1736" loading="lazy"></div>
+              <div class="kb-proj__head"><h3 class="kb-proj__title">Photo Quality Pipeline <span class="kb-proj__kind">Case study</span></h3><span class="kb-proj__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>
+              <p class="kb-proj__desc">An end-to-end audit of how a property photo travels from a broker's phone to a buyer's screen, and a strategy to build quality in from the first upload.</p>
+              <ul class="kb-proj__tags"><li>Proptech</li><li>Systems thinking</li></ul>
+            </a>
+            <a class="kb-proj" href="snapp.html" data-cat="Next one: news, but immersive.">
+              <div class="kb-proj__media kb-proj__media--phone"><img src="../assets/snapp/snapp-card.png" alt="" width="761" height="1500" loading="lazy"></div>
+              <div class="kb-proj__head"><h3 class="kb-proj__title">Snapp: An Immersive News Companion <span class="kb-proj__kind">Project</span></h3><span class="kb-proj__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>
+              <p class="kb-proj__desc">Endless headlines at 2 AM. World-changing events that feel flat. Important stories buried under clickbait.</p>
+              <ul class="kb-proj__tags"><li>Media app</li></ul>
+            </a>
+          </div>
+          <div class="kb-next__actions">
+            <a class="kb-pill" href="../index.html#work">Back to all work</a>
+            <a class="kb-pill is-dark" href="mailto:ad.arundhuti@gmail.com" data-cat="Say hi. I'll supervise.">Let's connect</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Contents: follows you down the page -->
+      <aside class="kb-toc" aria-label="Chapters">
+        <ol>
+          <li><a href="#problem"><i aria-hidden="true"></i>The problem</a></li>
+          <li><a href="#solution"><i aria-hidden="true"></i>The solution</a></li>
+          <li><a href="#process"><i aria-hidden="true"></i>The process</a></li>
+          <li><a href="#outcome"><i aria-hidden="true"></i>The outcome</a></li>
+        </ol>
+      </aside>
+    </div>
   </main>
 
   <footer class="footer">Arundhuti Dey. All rights reserved &copy; 2026</footer>
 
   <script>
-    // hamburger menu (phones)
+    // the live preview: tabs switch which library loads; it loads only when you get near it
     (function () {
-      var header = document.querySelector('.nav'), btn = document.getElementById('menu-toggle');
-      function set(open) { header.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
-      btn.addEventListener('click', function () { set(!header.classList.contains('open')); });
-      document.getElementById('site-nav').addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-    })();
-  </script>
-  <script>
-    // the toggle in the preview bar switches which library is shown
-    (function () {
-      var frame = document.getElementById('viewer-frame'), open = document.getElementById('viewer-open');
-      var tabs = [].slice.call(document.querySelectorAll('.cs-tabs button')), loaded = false, current = tabs[0].dataset.src;
-      function load() { frame.parentNode.classList.add('is-loading'); frame.src = current; }
-      frame.addEventListener('load', function () { frame.parentNode.classList.remove('is-loading'); });
-      tabs.forEach(function (t) {
-        t.addEventListener('click', function () {
-          tabs.forEach(function (o) { o.setAttribute('aria-selected', o === t); });
-          current = t.dataset.src; open.href = current; loaded = true; load();
+      var frame = document.getElementById('viewer-frame'), open = document.getElementById('viewer-open'), stage = frame.parentNode;
+      var tabs = [].slice.call(document.querySelectorAll('.kb-viewer [role="tab"]')), loaded = false, current = tabs[0].dataset.src;
+      function load() { stage.classList.add('is-loading'); frame.src = current; }
+      frame.addEventListener('load', function () { stage.classList.remove('is-loading'); });
+      function pick(t) {
+        tabs.forEach(function (o) { o.setAttribute('aria-selected', o === t); o.tabIndex = o === t ? 0 : -1; });
+        current = t.dataset.src; open.href = current; loaded = true; load();
+      }
+      tabs.forEach(function (t, i) {
+        t.tabIndex = i ? -1 : 0;
+        t.addEventListener('click', function () { pick(t); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          var n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus();
         });
       });
       new IntersectionObserver(function (e, io) {
         if (e[0].isIntersecting && !loaded) { loaded = true; load(); io.disconnect(); }
-      }, { rootMargin: '300px' }).observe(document.querySelector('.cs-explore'));
+      }, { rootMargin: '300px' }).observe(document.getElementById('live'));
     })();
   </script>
   <script src="../js/lightbox.js?v=2" defer></script>
   <script type="module" src="../js/cat.js?v=4"></script>
-  <script type="module" src="../js/pixels.js?v=8"></script>
 </body>
 </html>

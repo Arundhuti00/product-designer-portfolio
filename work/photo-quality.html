@@ -7,311 +7,323 @@
   <meta name="description" content="An end-to-end audit of how a property photo travels from a broker's phone to a buyer's screen, and a strategy to build quality in from the first upload.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital@1&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=54">
-  <link rel="stylesheet" href="../css/case-study.css?v=96">
-  <script src="../js/transitions.js?v=1"></script>
-  <script src="../js/countup.js?v=1"></script>
-  <script src="../js/hero-full.js?v=1" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Mulish:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=56">
+  <link rel="stylesheet" href="../css/case-study-v4.css?v=35">
+  <script src="../js/transitions.js?v=5"></script>
+  <script src="../js/countup.js?v=3"></script>
+  <script src="../js/cs4.js?v=12" defer></script>
 </head>
-<body class="cs-page hero-full hero-photo">
-  <header class="nav">
-    <a class="brand" href="../index.html">Arundhuti</a>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
-    <nav id="site-nav">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#about">About</a>
-      <a href="../index.html#contact">Contact</a>
-    </nav>
+<body class="kb-page">
+  <header class="kb-nav" aria-label="Primary">
+    <div class="kb-nav__inner">
+      <a class="kb-nav__brand" href="../index.html">Arundhuti</a>
+      <nav class="kb-nav__pill" aria-label="Site">
+        <a class="is-active" href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <!-- 1. Hero, full-bleed version: text bottom-left, product on the right, reactive pixel grid behind.
-         The earlier split hero is still below. To go back to it, remove class "hero-full" from <body>. -->
-    <section class="cs-hero-full" id="top">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <canvas class="grid-lit" aria-hidden="true"></canvas>
-      <a class="cs-back-light" href="../index.html#work"><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> My Work</a>
-      <div class="cs-hf-grid">
-        <div class="cs-hf-left">
-          <p class="cs-eyebrow cs-rise" style="--d:90ms"><i class="cs-dot" aria-hidden="true"></i>Housing.com <span>|</span> Jan 2026 &ndash; Jul 2026</p>
-          <h1 aria-label="From reactive to built-in: fixing image quality at Housing.com"><span aria-hidden="true"><span class="w" style="--i:0"><span class="wi">From</span></span> <span class="w" style="--i:1"><span class="wi hl-reactive">reactive</span></span> <span class="w" style="--i:2"><span class="wi">to</span></span> <span class="w" style="--i:3"><span class="wi hl-builtin">built&#8209;in:</span></span> <span class="w" style="--i:4"><span class="wi">fixing</span></span> <span class="w" style="--i:5"><span class="wi">image</span></span> <span class="w" style="--i:6"><span class="wi">quality</span></span> <span class="w" style="--i:7"><span class="wi">at</span></span> <span class="w" style="--i:8"><span class="wi">Housing.com</span></span></span></h1>
-          <p class="cs-lede cs-rise" style="--d:1000ms">An end-to-end audit of how a property photo travels from a broker's phone to a buyer's screen, and a strategy to <span class="cs-mark">build quality in</span> from the first upload.</p>
-          <a class="cs-hf-btn cs-rise" style="--d:1200ms" href="#setting">Read the story <i aria-hidden="true"><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></i></a>
-        </div>
-        <div class="cs-hf-media" data-cat="The seller's upload screen. Look at all those rooms.">
-          <img src="../assets/housing/hero-mockup.png" alt="Housing.com seller flow: the Add Photos screen with room coverage, uploaded images and upload tips" width="1556" height="1736">
-        </div>
-      </div>
-    </section>
-    <!-- project facts, now just under the hero (only shown with the full-bleed hero) -->
-    <section class="cs-hero-facts">
-      <dl class="cs-meta">
-        <div><dt>Role</dt><dd>Product Design Intern</dd></div>
-        <div><dt>Timeline</dt><dd>6 weeks</dd></div>
-        <div><dt>Worked with</dt><dd>Engineering, Data Quality, Product, Design</dd></div>
-        <div><dt>Scope</dt><dd>Research, systems audit, strategy, PRD, UI</dd></div>
-      </dl>
-    </section>
-
-    <!-- 1. Earlier hero (split version, hidden while body has class hero-full): headline, facts and the product side by side, so the first screen tells the whole story -->
-    <section class="cs-split">
-      <div class="cs-split-text">
-        <a class="cs-back cs-rise" style="--d:0ms" href="../index.html#work"><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> My Work</a>
-        <p class="cs-eyebrow cs-rise" style="--d:90ms"><i class="cs-dot" aria-hidden="true"></i>Housing.com <span>|</span> Jan 2026 &ndash; Jul 2026</p>
-        <h1 aria-label="From reactive to built-in: fixing image quality at Housing.com"><span aria-hidden="true"><span class="w" style="--i:0"><span class="wi">From</span></span> <span class="w" style="--i:1"><span class="wi hl-reactive">reactive</span></span> <span class="w" style="--i:2"><span class="wi">to</span></span> <span class="w" style="--i:3"><span class="wi hl-builtin">built&#8209;in:</span></span> <span class="w" style="--i:4"><span class="wi">fixing</span></span> <span class="w" style="--i:5"><span class="wi">image</span></span> <span class="w" style="--i:6"><span class="wi">quality</span></span> <span class="w" style="--i:7"><span class="wi">at</span></span> <span class="w" style="--i:8"><span class="wi">Housing.com</span></span></span></h1>
-        <p class="cs-lede cs-rise" style="--d:1000ms">An end-to-end audit of how a property photo travels from a broker's phone to a buyer's screen, and a strategy to <span class="cs-mark">build quality in</span> from the first upload.</p>
-        <dl class="cs-meta cs-rise" style="--d:1180ms">
-          <div><dt>Role</dt><dd>Product Design Intern</dd></div>
-          <div><dt>Timeline</dt><dd>6 weeks</dd></div>
-          <div><dt>Worked with</dt><dd>Engineering, Data Quality, Product, Design</dd></div>
-          <div><dt>Scope</dt><dd>Research, systems audit, strategy, PRD, UI</dd></div>
-        </dl>
-      </div>
-      <div class="cs-split-media" data-cat="The seller's upload screen. Look at all those rooms.">
-        <img src="../assets/housing/hero-mockup.png" alt="Housing.com seller flow: the Add Photos screen with room coverage, uploaded images and upload tips" width="1556" height="1736">
-      </div>
-    </section>
-
-    <!-- The setting -->
-    <section class="cs-section" id="setting">
-      <p class="cs-context">Every listing on Housing.com starts with photos that a broker or owner takes on their phone. Before a buyer sees them, they pass through four systems: upload, verification, optimisation and rendering, each looked after by a different team. This project follows that whole journey, not any single screen.</p>
-    </section>
-
-    <!-- The short version -->
-    <section class="cs-section">
-      <p class="cs-kicker">The short version</p>
-      <div class="cs-quick" data-cat="The short version. Tap a card to jump to that chapter.">
-        <a class="cs-q" href="#gap"><span class="cs-q-n" aria-hidden="true">01</span><h3>Poor photos lost buyers.</h3><p>Buyers judge a listing by its photos first, and many Housing.com photos were dark, blurry or awkwardly cropped.</p><span class="cs-q-go">The gap <i aria-hidden="true"><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></i></span></a>
-        <a class="cs-q" href="#answer"><span class="cs-q-n" aria-hidden="true">02</span><h3>Find why, fix it for good.</h3><p>Find out why it keeps happening, and propose a strategy that fixes it for good.</p><span class="cs-q-go">The answer <i aria-hidden="true"><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></i></span></a>
-        <a class="cs-q" href="#how"><span class="cs-q-n" aria-hidden="true">03</span><h3>Quality was checked too late.</h3><p>I traced one image through the whole pipeline and found quality was only checked at the very end. My answer: <strong>Prevent, Preserve, Present</strong>.</p><span class="cs-q-go">How I got there <i aria-hidden="true"><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></i></span></a>
-        <a class="cs-q" href="#expect"><span class="cs-q-n" aria-hidden="true">04</span><h3>Two fixes went first.</h3><p>Two recommendations, a guided upload flow with guardrails and standardised rendering ratios, were picked up first.</p><span class="cs-q-go">What I expect <i aria-hidden="true"><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></i></span></a>
-      </div>
-    </section>
-
-    <!-- Chapter 01: the gap (problem) -->
-    <section class="cs-section cs-chapter" id="gap">
-      <p class="cs-kicker">01 &middot; The gap</p>
-      <h2>In real estate, the photo is the first site visit.</h2>
-      <p class="cs-body">Before a buyer requests a call, they scroll. A listing gets a few seconds of attention, and the photos do most of the talking in that time. Many Housing.com listings were losing that moment.</p>
-
-      <!-- one real example per problem; all three share the same 16:9 frame. Click to open full width. -->
-      <div class="cs-pains-photos">
-        <figure class="cs-frame" data-cat="Can you tell what room this is? Neither can I.">
-          <img src="../assets/housing/image 236.png" alt="A bathroom photo that is far too dark to make out the room" width="853" height="480" loading="lazy">
-          <figcaption><b>/</b>Too dark to read the room</figcaption>
-        </figure>
-        <figure class="cs-frame">
-          <img src="../assets/housing/image 238.png" alt="A bedroom photo that looks soft and blurred after compression" width="853" height="480" loading="lazy">
-          <figcaption><b>/</b>Blurred after compression</figcaption>
-        </figure>
-        <figure class="cs-frame">
-          <img class="is-portrait" src="../assets/housing/image 174.png" alt="A balcony photo cropped so that part of the room is cut out" width="550" height="733" loading="lazy">
-          <figcaption><b>/</b>Cropped out completely</figcaption>
-        </figure>
-      </div>
-
-      <!-- Click either image to open it full width -->
-      <div class="cs-problem-pair">
-        <figure class="cs-frame" data-cat="The listing page. See the cover photo? It's mostly blur.">
-          <img src="../assets/housing/P1a.png" alt="Housing.com property detail page (PDP): the photo gallery with the cover image and a 'more' tile, marked 1" width="1512" height="829" loading="lazy">
-          <figcaption><b>PDP</b>Property detail page</figcaption>
-        </figure>
-        <figure class="cs-frame" data-cat="The search results. Lots of photos, lots of different crops.">
-          <img src="../assets/housing/P2a.png?v=2" alt="Housing.com search results page (SRP): a list of property cards with differently cropped photos, marked 2" width="1512" height="829" loading="lazy">
-          <figcaption><b>SRP</b>Search results page</figcaption>
-        </figure>
-      </div>
-
-      <div class="cs-stats">
-        <div class="cs-stat"><strong>#1</strong><p>Photos rank as the most useful feature in property search, ahead of price, location and description.</p><small>NAR, 2024</small></div>
-        <div class="cs-stat"><strong>20x</strong><p>Listings with fewer than 9 photos get 20&times; fewer enquiries. Image isn't presentation. It's conversion.</p><small>Zillow</small></div>
-        <div class="cs-stat"><strong>11.9M</strong><p>Listings on Housing.com: the multiplier on every ungoverned decision behind the pipeline.</p><small>Internal data, Feb 2026</small></div>
-      </div>
-    </section>
-
-    <!-- Chapter 02: the answer (solution) -->
-    <section class="cs-section cs-chapter" id="answer">
-      <p class="cs-kicker">02 &middot; The answer</p>
-      <h2>Build quality in, starting at the first upload.</h2>
-      <p class="cs-body">Stop bad photos at the source, protect good ones on their way through and show every photo the way it deserves to be seen: <strong>Prevent, Preserve, Present</strong>.</p>
-
-      <!-- the three moves hang off point 02 on a vertical line -->
-      <div class="cs-branch">
-        <div class="cs-pillar cs-pillar-stack">
-          <div class="cs-pillar-text">
-            <p class="cs-num">Prevent</p>
-            <h3>The guided upload</h3>
-            <p>Instead of finding out after review, brokers now get guidance right beside the upload box and feedback the moment a photo lands. A dark photo is flagged on the spot, along with how to fix it.</p>
-            <ul class="cs-steps">
-              <li><strong>Step 1</strong> Room coverage, clear limits, instant feedback, do/avoid panel, missing room nudge.</li>
-              <li><strong>Step 2</strong> The checklist, the quality meter, the live listing-card preview.</li>
-            </ul>
+    <!-- Hero: the seller's upload screen on a dot halo, and the project in one line -->
+    <section class="kb-hero" aria-label="Photo Quality Pipeline case study">
+      <div class="kb-hero__container">
+        <div class="kb-hero__inner">
+          <div class="kb-hero__media" data-cat="The seller's upload screen. Look at all those rooms.">
+            <canvas class="kb-hero__mosaic" aria-hidden="true"></canvas>
+            <img class="kb-hero__shot" src="../assets/housing/hero-mockup.png" alt="Housing.com seller flow: the Add Photos screen with room coverage, uploaded images and upload tips" width="1556" height="1736">
           </div>
-          <!-- before / after; click any image to open it full width -->
-          <div class="cs-ba">
-            <div class="cs-ba-col">
-              <span class="cs-ba-tag">Before</span>
-              <figure class="cs-frame"><img src="../assets/housing/Before1.png" alt="Before: the old Add Photos screen on the seller dashboard, where uploaded photos are all marked Others, with no guidance beside the upload box" width="1512" height="1112" loading="lazy"></figure>
+          <div class="kb-hero__text">
+            <div class="kb-hero__client">
+              <img class="kb-hero__logo" src="../assets/housing/Logo.png" alt="" width="22" height="22" data-no-lightbox>
+              <p><span class="kb-hero__role">Jan 2026 – Jul 2026</span> <span class="kb-hero__at">at</span> <span class="kb-hero__org">Housing.com</span></p>
             </div>
-            <div class="cs-ba-col">
-              <span class="cs-ba-tag cs-ba-tag-after">After</span>
-              <figure class="cs-frame"><img class="baked" src="../assets/housing/S1.png?v=2" alt="After: the guided upload screen, with room coverage, a do and avoid panel, an instant 'image too dark' flag and a missing-rooms nudge" width="1606" height="1692" loading="lazy"></figure>
-              <figure class="cs-frame"><img class="baked" src="../assets/housing/S2.png?v=2" alt="After: the review screen, with the gallery checklist, the image quality meter and a live listing-card preview" width="1600" height="1271" loading="lazy"></figure>
-            </div>
-          </div>
-        </div>
-
-        <div class="cs-pillar cs-pillar-stack">
-          <div class="cs-pillar-text">
-            <p class="cs-num">Preserve</p>
-            <h3>The variant rules</h3>
-            <p>A clear rule for which variant serves which slot, so compression stops softening photos that started out sharp.</p>
-            <p class="cs-badge">Recommended for a later phase</p>
-          </div>
-        </div>
-
-        <div class="cs-pillar cs-pillar-stack">
-          <div class="cs-pillar-text">
-            <p class="cs-num">Present</p>
-            <h3>The rendering rulebook</h3>
-            <p>I wrote the rules for how every listing photo is framed: three standard ratios, crop rules that protect what buyers look for, and a cover photo that stays put from search results to the property page.</p>
-          </div>
-          <!-- three rule sheets, equal width; click any to open it full width -->
-          <div class="cs-trio-imgs">
-            <div class="cs-trio-item">
-              <p class="cs-trio-cap"><b>1</b>Three ratios. No ad-hoc exceptions.</p>
-              <figure class="cs-frame"><img src="../assets/housing/S3a.jpg" alt="The rendering rules, part 1: the three canonical ratios (4:3, 16:9, 3:4) and a table of which module uses which ratio" width="1316" height="1642" loading="lazy"></figure>
-            </div>
-            <div class="cs-trio-item">
-              <p class="cs-trio-cap"><b>2</b>Never crop the roofline. Keep the floor and ceiling in frame.</p>
-              <figure class="cs-frame"><img src="../assets/housing/S3b.jpg" alt="The rendering rules, part 2: crop rules, with safe areas and right and wrong crops for exteriors (never crop the roofline) and interiors (keep floor and ceiling)" width="1368" height="1614" loading="lazy"></figure>
-            </div>
-            <div class="cs-trio-item">
-              <p class="cs-trio-cap"><b>3</b>One cover photo, from search to property page.</p>
-              <figure class="cs-frame"><img src="../assets/housing/S3c.jpg" alt="The rendering rules, part 3: thumb continuity, where the primary image stays the same from the search results page to the property page" width="1364" height="1220" loading="lazy"></figure>
+            <div class="kb-hero__copy">
+              <p class="kb-hero__summary">An end-to-end audit of how a property photo travels from a broker's phone to a buyer's screen, and a strategy to build quality in from the first upload.</p>
+              <h1 class="kb-hero__title">From <span class="kb-strike">reactive</span> to <span class="kb-grad">built&#8209;in:</span> fixing image quality at Housing.com</h1>
+              <dl class="kb-hero__meta" aria-label="Project meta">
+                <div><dt>Role</dt><dd>Product Design Intern</dd></div>
+                <div><dt>Timeline</dt><dd>6 weeks</dd></div>
+                <div><dt>Worked with</dt><dd>Engineering, Data Quality, Product, Design</dd></div>
+                <div><dt>Scope</dt><dd>Research, systems audit, strategy, PRD, UI</dd></div>
+              </dl>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 03: how I got there (research and synthesis) -->
-    <section class="cs-section cs-chapter" id="how">
-      <p class="cs-kicker">03 &middot; How I got there</p>
-      <h2>It wasn't a photo problem. It was a pipeline problem.</h2>
-      <p class="cs-body">Picture a broker in an empty flat, carefully clicking every room. Before those photos reach a buyer, four different systems check, compress, resize and crop them, and any one of them can quietly undo that effort. So I stopped judging photos and followed one all the way through.</p>
-
-      <!-- the journey of one listing photo, click to open full width -->
-      <figure class="cs-frame cs-process" data-cat="One broker, one upload, four systems. Follow the numbers.">
-        <img src="../assets/housing/Process.png" alt="Process map: a broker uploads a listing, then either uploads already-clicked photos or opts in for self verification and clicks live photos (1). The image is processed and uploaded to the database (2), verification runs for approval, rejection and tags, optimisation happens on the fly (3), and the image is rendered across listings (4)." width="1920" height="958" loading="lazy">
-      </figure>
-
-      <ol class="cs-flow" aria-label="The four stages a photo passes through">
-        <li><span>Upload</span><small>Owner / broker, Design</small></li>
-        <li><span>Verification</span><small>DQ team</small></li>
-        <li><span>Optimisation</span><small>Engineering</small></li>
-        <li><span>Rendering</span><small>Product / Design</small></li>
-      </ol>
-      <p class="cs-caption">4 stages, 4 user groups. No single owner of the end-to-end experience.</p>
-
-      <h3 class="cs-sub">Following one image through four stages</h3>
-      <div class="cs-stages">
-        <article class="cs-stage" data-cat="Five ways in. Cats only need one door.">
-          <p class="cs-num">01 &middot; Upload</p>
-          <p class="cs-big">5 <span>upload entry points</span></p>
-          <h3>Five ways in, five different sets of rules.</h3>
-          <p>One flow locked orientation and room order. Another had no rules at all.</p>
-        </article>
-        <article class="cs-stage">
-          <p class="cs-num">02 &middot; Verification</p>
-          <p class="cs-big">~5 min <span>per listing</span></p>
-          <h3>A strong audit, running too late.</h3>
-        </article>
-        <article class="cs-stage">
-          <p class="cs-num">03 &middot; Optimisation</p>
-          <p class="cs-big">~15 <span>compression variants</span></p>
-          <h3>Variants, but no rules.</h3>
-          <p>A sharp original could reach buyers as a blurry thumbnail.</p>
-        </article>
-        <article class="cs-stage" data-cat="Thirty-nine ratios. I only have one: loaf.">
-          <p class="cs-num">04 &middot; Rendering</p>
-          <p class="cs-big">~39 web &middot; ~32 mobile <span>ratios</span></p>
-          <h3>39 ratios for one photo?</h3>
-          <p>Up to five on the home page alone. The same photo looked different everywhere.</p>
-        </article>
-      </div>
-
-      <div class="cs-insight" data-cat="This is the bit that matters.">
-        <p class="cs-kicker">The insight</p>
-        <h2>Quality was checked at the end, not built in at the start.</h2>
-        <p>Each stage worked on its own. But because nothing guided a photo at upload, every stage after it was cleaning up. The audit rejected, reviewers checked by hand, and rendering cropped whatever arrived. The fix wasn't a stricter filter at the end. It was moving quality to the beginning.</p>
+    <!-- Lead statement: the setting, in one oversized line -->
+    <section class="kb-lead" id="setting" aria-label="The setting">
+      <div class="kb-lead__inner">
+        <h2 class="kb-lead__statement kb-grad">A home-buying journey is as much an emotional journey as it is a financial one.</h2>
+        <p class="kb-text">Photos are central to how buyers evaluate properties on Housing.com.</p>
+        <div class="kb-collage" data-cat="Three listing photos. The good kind.">
+          <img src="../assets/housing/context-2.jpg" alt="A bright hall with a wooden ceiling panel, white wall panelling and a polished marble floor" width="1160" height="870" loading="lazy">
+          <img src="../assets/housing/context-1.jpg" alt="A white four-storey apartment building lit up at dusk" width="400" height="282" loading="lazy">
+          <img src="../assets/housing/context-3.jpg" alt="A large living room with a gold chandelier, wall panelling and a glossy floor" width="1160" height="870" loading="lazy">
+        </div>
       </div>
     </section>
 
-    <!-- Chapter 04: what I expect (hypotheses, no measured results yet) -->
-    <section class="cs-section cs-chapter" id="expect">
-      <p class="cs-kicker">04 &middot; What I expect</p>
-      <h2>What I expect this to change.</h2>
-      <p class="cs-body">Hypotheses, not measured results. Each one names the signal I'd watch.</p>
-      <ol class="cs-hyp" data-cat="Hypotheses. Science, but with fewer cats.">
-        <li class="cs-hyp-row">
-          <div class="cs-hyp-meta"><span class="cs-hyp-tag">Prevent</span><h3>Guided upload flow</h3><span class="cs-hyp-phase">Picked up first</span></div>
-          <div class="cs-hyp-body">
-            <p class="cs-hyp-expect"><small>I expect</small><mark>Fewer poor photos</mark> reach review.</p>
-            <p class="cs-hyp-why">Guidance beside the upload box and instant flags mean brokers fix a bad photo while still in the room.</p>
-            <ul class="cs-hyp-signals" aria-label="Signal I would watch"><li class="cs-hyp-label">Signal</li><li>Rejection rate at audit</li><li>Review time per listing</li></ul>
-          </div>
-        </li>
-        <li class="cs-hyp-row">
-          <div class="cs-hyp-meta"><span class="cs-hyp-tag">Present</span><h3>Standardised rendering ratios</h3><span class="cs-hyp-phase">Picked up first</span></div>
-          <div class="cs-hyp-body">
-            <p class="cs-hyp-expect"><small>I expect</small>Every photo looks the same everywhere, so <mark>more buyers enquire</mark>.</p>
-            <p class="cs-hyp-why">Three ratios and crop rules that protect the roofline, floor and ceiling, with a cover photo that stays put.</p>
-            <ul class="cs-hyp-signals" aria-label="Signal I would watch"><li class="cs-hyp-label">Signal</li><li>Enquiries per listing</li></ul>
-          </div>
-        </li>
-        <li class="cs-hyp-row">
-          <div class="cs-hyp-meta"><span class="cs-hyp-tag">Preserve</span><h3>Variant rules</h3><span class="cs-hyp-phase">Later phase</span></div>
-          <div class="cs-hyp-body">
-            <p class="cs-hyp-expect"><small>I expect</small><mark>Sharp originals stay sharp</mark> for buyers.</p>
-            <p class="cs-hyp-why">One rule for which variant serves which slot, so compression stops softening good photos.</p>
-            <ul class="cs-hyp-signals" aria-label="Signal I would watch"><li class="cs-hyp-label">Signal</li><li>Share of listings with blurred photos</li></ul>
-          </div>
-        </li>
-      </ol>
+    <div class="kb-case">
+      <div class="kb-content">
 
-    </section>
+        <!-- The short version -->
+        <section class="kb-section kb-short" aria-label="The short version">
+          <p class="kb-label">The short version</p>
+          <div class="kb-steps" data-cat="The short version. Tap a card to jump to that chapter.">
+            <a class="kb-step is-lead" href="#gap"><span class="kb-step__num">01</span><span class="kb-step__title">Poor photos</span><span class="kb-step__desc">Buyers see dark, blurry and badly cropped images.</span><span class="kb-step__go">The gap</span></a>
+            <a class="kb-step" href="#task"><span class="kb-step__num">02</span><span class="kb-step__title">Fix the fragmented pipeline</span><span class="kb-step__desc">Four stages, different teams, no end-to-end ownership.</span><span class="kb-step__go">The task</span></a>
+            <a class="kb-step" href="#process"><span class="kb-step__num">03</span><span class="kb-step__title">System-level fix</span><span class="kb-step__desc">Prevent, Preserve, Present.</span><span class="kb-step__go">The process</span></a>
+            <a class="kb-step" href="#outcome"><span class="kb-step__num">04</span><span class="kb-step__title">Two solutions went forward.</span><span class="kb-step__desc">Guided upload and standardised rendering.</span><span class="kb-step__go">The outcome</span></a>
+          </div>
+        </section>
 
+        <!-- 01 · The gap -->
+        <section class="kb-section" id="gap" data-toc="The gap">
+          <div class="kb-prose">
+            <h2 class="kb-title">In real estate, buyers see the photos before they see the property.</h2>
+            <p class="kb-text">Before a buyer requests a call, they scroll. Photos do most of the talking, but many listings were losing that first impression through dark, blurry or poorly cropped images.</p>
+          </div>
+          <div class="kb-grid kb-grid--2 kb-wide">
+            <figure class="kb-cell" data-cat="The listing page. See the cover photo? It's mostly blur.">
+              <div class="kb-frame"><img src="../assets/housing/P1a.png" alt="Housing.com property detail page (PDP): the photo gallery with the cover image and a 'more' tile, marked 1" width="1512" height="829" loading="lazy"></div>
+              <figcaption class="kb-cap"><b>PDP</b><span>Property detail page</span></figcaption>
+            </figure>
+            <figure class="kb-cell" data-cat="The search results. Lots of photos, lots of different crops.">
+              <div class="kb-frame"><img src="../assets/housing/P2a.png?v=2" alt="Housing.com search results page (SRP): a list of property cards with differently cropped photos, marked 2" width="1512" height="829" loading="lazy"></div>
+              <figcaption class="kb-cap"><b>SRP</b><span>Search results page</span></figcaption>
+            </figure>
+          </div>
+          <div class="kb-grid kb-grid--3 kb-mid">
+            <figure class="kb-cell" data-cat="Can you tell what room this is? Neither can I.">
+              <div class="kb-frame kb-frame--photo"><img src="../assets/housing/image 236.png" alt="A bathroom photo that is far too dark to make out the room" width="853" height="480" loading="lazy"></div>
+              <figcaption class="kb-cap"><b>Too dark to read the room</b></figcaption>
+            </figure>
+            <figure class="kb-cell">
+              <div class="kb-frame kb-frame--photo"><img src="../assets/housing/image 238.png" alt="A bedroom photo that looks soft and blurred after compression" width="853" height="480" loading="lazy"></div>
+              <figcaption class="kb-cap"><b>Blurred after compression</b></figcaption>
+            </figure>
+            <figure class="kb-cell">
+              <div class="kb-frame kb-frame--photo"><img class="is-crop" src="../assets/housing/image 174.png" alt="A balcony photo cropped so that part of the room is cut out" width="550" height="733" loading="lazy"></div>
+              <figcaption class="kb-cap"><b>Cropped out completely</b></figcaption>
+            </figure>
+          </div>
+          <div class="kb-grid kb-grid--3 kb-mid kb-stats">
+            <div class="kb-card kb-stat"><strong class="kb-grad">#1</strong><p>Photos rank as the most useful feature in property search, ahead of price, location and description.</p><small>NAR, 2024</small></div>
+            <div class="kb-card kb-stat"><strong class="kb-grad">20x</strong><p>Listings with fewer than 9 photos get 20&times; fewer enquiries. Image isn't presentation. It's conversion.</p><small>Zillow</small></div>
+            <div class="kb-card kb-stat"><strong class="kb-grad">11.9M</strong><p>Listings on Housing.com: the multiplier on every ungoverned decision behind the pipeline.</p><small>Internal data, Feb 2026</small></div>
+          </div>
+          <div class="kb-impact" data-cat="This is the bit that matters.">
+            <p class="kb-impact__text">The key insight</p>
+            <h3 class="kb-impact__title">Quality was checked at the end, not built in.</h3>
+            <div class="kb-impact__body">
+              <p>Each stage worked independently, from broker-led uploads to manual verification and automated rendering.</p>
+              <p>The opportunity was to build quality into every stage, starting with the first upload.</p>
+            </div>
+          </div>
+        </section>
 
-    <!-- 9. What next -->
-    <section class="cs-next">
-      <p class="cs-kicker">Up next</p>
-      <a class="cs-next-card" href="snapp.html" data-cat="Next one: news, but immersive.">
-        <span>Snapp: An Immersive News Companion</span>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
-      <div class="cs-cta">
-        <a class="btn btn-secondary" href="../index.html#work">Back to all work</a>
-        <a class="btn btn-primary" href="mailto:ad.arundhuti@gmail.com" data-cat="Say hi. I'll supervise.">Let's connect</a>
+        <!-- 02 · The task -->
+        <section class="kb-section kb-section--feature" id="task" data-toc="The task">
+          <div class="kb-prose">
+            <h2 class="kb-title kb-grad">Build quality in, starting at the first upload.</h2>
+            <p class="kb-text">Instead of relying on checks at the end, I proposed three interventions across the image lifecycle.</p>
+          </div>
+
+          <div class="kb-sub">
+            <p class="kb-label">1. Prevent</p>
+            <h3 class="kb-subtitle">Help brokers get better photos at the source.</h3>
+            <p class="kb-text">Instead of finding out after review, brokers now get guidance right beside the upload box and feedback the moment a photo lands. A dark photo is flagged on the spot, along with how to fix it.</p>
+          </div>
+          <div class="kb-ba">
+            <div class="kb-ba__group">
+              <p class="kb-ba__tag">Before</p>
+              <figure class="kb-cell kb-ba__before">
+                <div class="kb-frame"><img src="../assets/housing/Before1.png" alt="Before: the old Add Photos screen on the seller dashboard, where uploaded photos are all marked Others, with no guidance beside the upload box" width="1512" height="1112" loading="lazy"></div>
+              </figure>
+            </div>
+            <div class="kb-ba__group">
+              <p class="kb-ba__tag is-after">After</p>
+              <div class="kb-grid kb-grid--fill kb-wide" style="--cols: 0.95fr 1.26fr">
+                <figure class="kb-cell">
+                  <div class="kb-frame"><img src="../assets/housing/S1.png?v=2" alt="After: the guided upload screen, with room coverage, a do and avoid panel, an instant 'image too dark' flag and a missing-rooms nudge" width="1606" height="1692" loading="lazy"></div>
+                  <figcaption class="kb-cap"><b>Step 1</b><span>Room coverage, clear limits, instant feedback, do/avoid panel, missing room nudge.</span></figcaption>
+                </figure>
+                <figure class="kb-cell">
+                  <div class="kb-frame"><img src="../assets/housing/S2.png?v=2" alt="After: the review screen, with the gallery checklist, the image quality meter and a live listing-card preview" width="1600" height="1271" loading="lazy"></div>
+                  <figcaption class="kb-cap"><b>Step 2</b><span>The checklist, the quality meter, the live listing-card preview.</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="kb-sub">
+            <p class="kb-label">2. Preserve</p>
+            <h3 class="kb-subtitle">Stop good photos from losing quality.</h3>
+            <p class="kb-text">The variant rules: Define which image variant serves each placement, preventing unnecessary quality loss during compression.</p>
+            <p class="kb-chip">Recommended for a later phase</p>
+          </div>
+
+          <div class="kb-sub">
+            <p class="kb-label">3. Present</p>
+            <h3 class="kb-subtitle">Make every photo look right, everywhere.</h3>
+            <p class="kb-text">The rendering rulebook</p>
+          </div>
+          <div class="kb-grid kb-grid--3 kb-grid--fill kb-wide" style="--cols: 0.80fr 0.85fr 1.12fr">
+            <figure class="kb-cell">
+              <div class="kb-frame kb-frame--sheet"><img src="../assets/housing/S3a.jpg" alt="The rendering rules, part 1: the three canonical ratios (4:3, 16:9, 3:4) and a table of which module uses which ratio" width="1316" height="1642" loading="lazy"></div>
+              <figcaption class="kb-cap"><b>Three standard ratios</b><span>4:3, 16:9 and 3:4.</span></figcaption>
+            </figure>
+            <figure class="kb-cell">
+              <div class="kb-frame kb-frame--sheet"><img src="../assets/housing/S3b.jpg" alt="The rendering rules, part 2: crop rules, with safe areas and right and wrong crops for exteriors (never crop the roofline) and interiors (keep floor and ceiling)" width="1368" height="1614" loading="lazy"></div>
+              <figcaption class="kb-cap"><b>Never crop the roofline</b><span>Keep the floor and ceiling in frame.</span></figcaption>
+            </figure>
+            <figure class="kb-cell">
+              <div class="kb-frame kb-frame--sheet"><img src="../assets/housing/S3c.jpg" alt="The rendering rules, part 3: thumb continuity, where the primary image stays the same from the search results page to the property page" width="1364" height="1220" loading="lazy"></div>
+              <figcaption class="kb-cap"><b>One cover photo</b><span>From search to property page.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 03 · The process -->
+        <section class="kb-section" id="process" data-toc="The process">
+          <div class="kb-prose">
+            <h2 class="kb-title">Make every photo look right, everywhere.</h2>
+            <p class="kb-text">I stopped looking at individual images and followed one through the systems that processed it before reaching a buyer.</p>
+          </div>
+
+          <div class="kb-sub">
+            <p class="kb-label">Mapping the image lifecycle</p>
+            <h3 class="kb-subtitle">Four stages. Four user groups. No single owner of the end-to-end experience.</h3>
+          </div>
+          <figure class="kb-wide kb-map" data-cat="One broker, one upload, four systems. Follow the numbers.">
+            <div class="kb-frame"><img src="../assets/housing/Process.png" alt="Process map: a broker uploads a listing, then either uploads already-clicked photos or opts in for self verification and clicks live photos (1). The image is processed and uploaded to the database (2), verification runs for approval, rejection and tags, optimisation happens on the fly (3), and the image is rendered across listings (4)." width="1920" height="958" loading="lazy"></div>
+            <ol class="kb-flow" aria-label="The four stages a photo passes through">
+              <li class="kb-cap"><b>Upload</b><span>Owner / broker, Design</span></li>
+              <li class="kb-cap"><b>Verification</b><span>Data Quality team</span></li>
+              <li class="kb-cap"><b>Optimisation</b><span>Engineering</span></li>
+              <li class="kb-cap"><b>Rendering</b><span>Product / Design</span></li>
+            </ol>
+          </figure>
+
+          <div class="kb-sub">
+            <h3 class="kb-subtitle">What I found at each stage</h3>
+          </div>
+          <ol class="kb-grid kb-grid--2 kb-stages">
+            <li class="kb-card kb-stage" data-cat="Five ways in. Cats only need one door.">
+              <p class="kb-stage__tag">Upload</p>
+              <p class="kb-metric"><strong class="kb-grad">5</strong><span>upload entry points</span></p>
+              <h4>Five ways in, five different sets of rules.</h4>
+              <p>One flow locked orientation and room order. Another had no rules at all.</p>
+            </li>
+            <li class="kb-card kb-stage">
+              <p class="kb-stage__tag">Verification</p>
+              <p class="kb-metric"><strong class="kb-grad">~5 min</strong><span>review time per listing</span></p>
+              <h4>A strong audit, running too late.</h4>
+              <p>Manual checks caught poor images, but only after upload.</p>
+            </li>
+            <li class="kb-card kb-stage">
+              <p class="kb-stage__tag">Optimisation</p>
+              <p class="kb-metric"><strong class="kb-grad">~15</strong><span>compression variants</span></p>
+              <h4>Variants, but no rules.</h4>
+              <p>No consistent mapping between image variants and their intended placements. A sharp original could reach buyers as a blurry thumbnail.</p>
+            </li>
+            <li class="kb-card kb-stage" data-cat="Thirty-nine ratios. I only have one: loaf.">
+              <p class="kb-stage__tag">Rendering</p>
+              <p class="kb-metric"><strong class="kb-grad">~39 web | ~32 mobile</strong><span>ratios</span></p>
+              <h4>39 ratios for one photo?</h4>
+              <p>Up to five on the home page alone. The same photo looked different everywhere.</p>
+            </li>
+          </ol>
+
+          <div class="kb-sub">
+            <h3 class="kb-subtitle">Translating findings into design decisions</h3>
+            <p class="kb-text">I stopped looking at individual images and followed one through the systems that processed it before reaching a buyer.</p>
+          </div>
+        </section>
+
+        <!-- 04 · The outcome -->
+        <section class="kb-section" id="outcome" data-toc="The outcome">
+          <div class="kb-prose">
+            <h2 class="kb-title">Two recommendations were picked up for implementation.</h2>
+            <p class="kb-text">The project resulted in three proposed interventions, with two prioritised for the next steps.</p>
+          </div>
+          <ol class="kb-hyps" data-cat="Hypotheses. Science, but with fewer cats.">
+            <li class="kb-card kb-hyp">
+              <div class="kb-hyp__head"><p class="kb-chip">Prevent</p><h3>Guided upload flow</h3><p class="kb-hyp__status">Picked up first</p></div>
+              <p class="kb-hyp__expect">I expect</p>
+              <h4><mark>Fewer poor photos</mark> reach review.</h4>
+              <p class="kb-hyp__why">Guidance beside the upload box and instant flags mean brokers fix a bad photo while still in the room.</p>
+              <ul class="kb-signals" aria-label="Signal I would watch"><li class="kb-signals__label">Signal</li><li>Rejection rate at audit</li><li>Review time per listing</li></ul>
+            </li>
+            <li class="kb-card kb-hyp">
+              <div class="kb-hyp__head"><p class="kb-chip">Present</p><h3>Standardised rendering ratios</h3><p class="kb-hyp__status">Picked up first</p></div>
+              <p class="kb-hyp__expect">I expect</p>
+              <h4>Every photo looks the same everywhere, <mark>so more buyers enquire.</mark></h4>
+              <p class="kb-hyp__why">Three ratios and crop rules that protect the roofline, floor and ceiling, with a cover photo that stays put.</p>
+              <ul class="kb-signals" aria-label="Signal I would watch"><li class="kb-signals__label">Signal</li><li>Enquiries per listing</li></ul>
+            </li>
+            <li class="kb-card kb-hyp">
+              <div class="kb-hyp__head"><p class="kb-chip">Preserve</p><h3>Variant rules</h3><p class="kb-hyp__status">Later phase</p></div>
+              <p class="kb-hyp__expect">I expect</p>
+              <h4><mark>Sharp originals stay sharp</mark> for buyers.</h4>
+              <p class="kb-hyp__why">One rule for which variant serves which slot, so compression stops softening good photos.</p>
+              <ul class="kb-signals" aria-label="Signal I would watch"><li class="kb-signals__label">Signal</li><li>Share of listings with blurred photos</li></ul>
+            </li>
+          </ol>
+        </section>
+
+        <!-- 05 · What I took away -->
+        <section class="kb-section kb-learning" id="takeaway" data-toc="What I took away">
+          <p class="kb-label">What I took away</p>
+          <h2 class="kb-learning__text">Better photos start with better systems.</h2>
+          <p class="kb-text">A seemingly visual problem turned out to be a systems problem. Following one image across teams and technologies helped me identify where quality was being lost – and how to prevent it rather than repeatedly correcting it.</p>
+        </section>
+
+        <!-- Up next -->
+        <section class="kb-next" aria-label="Next project">
+          <p class="kb-label">Up next</p>
+          <div class="kb-next__row kb-wide">
+            <a class="kb-proj" href="snapp.html" data-cat="Next one: news, but immersive.">
+              <div class="kb-proj__media kb-proj__media--phone"><img src="../assets/snapp/snapp-card.png" alt="" width="761" height="1500" loading="lazy"></div>
+              <div class="kb-proj__head"><h3 class="kb-proj__title">Snapp: An Immersive News Companion <span class="kb-proj__kind">Project</span></h3><span class="kb-proj__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>
+              <p class="kb-proj__desc">Endless headlines at 2 AM. World-changing events that feel flat. Important stories buried under clickbait.</p>
+              <ul class="kb-proj__tags"><li>Media app</li></ul>
+            </a>
+            <a class="kb-proj" href="icon-studio.html" data-cat="Next: I taught a robot to draw.">
+              <div class="kb-proj__media kb-proj__media--sheet"><img src="../assets/icon-studio/preview-restaurant-folk.png" alt="" width="1512" height="592" loading="lazy"></div>
+              <div class="kb-proj__head"><h3 class="kb-proj__title">Icon Studio: A Skill That Builds Icon Libraries <span class="kb-proj__kind">Claude skill</span></h3><span class="kb-proj__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>
+              <p class="kb-proj__desc">I built a Claude skill that turns a style and an icon list into a consistent icon set, then used it to make three libraries in three very different styles.</p>
+              <ul class="kb-proj__tags"><li>AI workflow</li><li>Design systems</li></ul>
+            </a>
+          </div>
+          <div class="kb-next__actions">
+            <a class="kb-pill" href="../index.html#work">Back to all work</a>
+            <a class="kb-pill is-dark" href="mailto:ad.arundhuti@gmail.com" data-cat="Say hi. I'll supervise.">Let's connect</a>
+          </div>
+        </section>
       </div>
-    </section>
+
+      <!-- Contents: follows you down the page -->
+      <aside class="kb-toc" aria-label="Chapters">
+        <ol>
+          <li><a href="#gap"><i aria-hidden="true"></i>The gap</a></li>
+          <li><a href="#task"><i aria-hidden="true"></i>The task</a></li>
+          <li><a href="#process"><i aria-hidden="true"></i>The process</a></li>
+          <li><a href="#outcome"><i aria-hidden="true"></i>The outcome</a></li>
+          <li><a href="#takeaway"><i aria-hidden="true"></i>What I took away</a></li>
+        </ol>
+      </aside>
+    </div>
   </main>
 
   <footer class="footer">Arundhuti Dey. All rights reserved &copy; 2026</footer>
 
-  <script>
-    // hamburger menu (phones)
-    (function () {
-      var header = document.querySelector('.nav'), btn = document.getElementById('menu-toggle');
-      function set(open) { header.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
-      btn.addEventListener('click', function () { set(!header.classList.contains('open')); });
-      document.getElementById('site-nav').addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-    })();
-  </script>
   <script src="../js/lightbox.js?v=2" defer></script>
   <script type="module" src="../js/cat.js?v=4"></script>
-  <script type="module" src="../js/pixels.js?v=8"></script>
 </body>
 </html>

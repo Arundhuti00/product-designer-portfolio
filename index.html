@@ -18,9 +18,12 @@
   <meta name="twitter:image" content="https://arundhuti00.github.io/product-designer-portfolio/assets/og-name.png?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital@1&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=54">
-  <script src="js/transitions.js?v=1"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Mulish:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=56">
+  <link rel="stylesheet" href="css/case-study-v4.css?v=35">
+  <link rel="stylesheet" href="css/home-v2.css?v=3">
+  <script src="js/transitions.js?v=5"></script>
+  <script src="js/cs4.js?v=13" defer></script>
 
   <!-- No build step: three.js is vendored in /vendor so GitHub Pages can serve it as-is -->
   <script type="importmap">
@@ -32,22 +35,21 @@
     }
   </script>
 </head>
-<body>
-  <header class="nav">
-    <a class="brand" href="#hero">Arundhuti</a>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
-    <nav id="site-nav">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<body class="kb-page kb-home">
+  <header class="kb-nav" aria-label="Primary">
+    <div class="kb-nav__inner">
+      <a class="kb-nav__brand" href="#hero">Arundhuti</a>
+      <nav class="kb-nav__pill" aria-label="Site" data-spy>
+        <span class="kb-nav__thumb" aria-hidden="true"></span>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section class="hero" id="hero">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <!-- the grid as pixels: lights up under the cursor (js/pixels.js) -->
-      <canvas class="grid-lit" aria-hidden="true"></canvas>
       <!-- Tagline docked under the name -->
       <div class="reveal show docked" id="reveal"><p class="body-copy" data-cat="I read all the notes too. Mostly the ones about fish.">I turn complex problems into clear, decision-friendly product experiences.</p>
         <!-- key phrases -->
@@ -57,8 +59,8 @@
           <li>AI workflows</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-primary" href="#work" data-cat="Yes! Scroll down. I'll wait. Loudly.">See my work</a>
-          <a class="btn btn-secondary" href="#contact" data-cat="Say hi. She doesn't bite. I do.">Let's connect</a>
+          <a class="kb-pill is-dark" href="#work" data-cat="Yes! Scroll down. I'll wait. Loudly.">See my work</a>
+          <a class="kb-pill" href="#contact" data-cat="Say hi. She doesn't bite. I do.">Let's connect</a>
         </div>
       </div>
       <!-- Floating tag (sits behind the 3D letters) pinned to the top-left corner of the name (positioned by js/main.js) -->
@@ -70,65 +72,57 @@
       <p class="greeting" id="arc"><span class="wave" aria-hidden="true">&#128075;</span> Hi, I'm</p>
     </section>
 
-    <section class="intro-section" id="what-i-do" data-cat-section="So, what does she do? Glad you asked.">
-      <h2 class="section-title">So, what do I even do?</h2>
-      <p class="lede" data-cat="Messy research in, clear actions out. Like a very tidy cat.">My sweet spot: finding patterns in messy research and turning them into clear actions and lovely UI.</p>
-      <ul class="chips" data-cat="Her whole toolbox. No hairballs inside.">
+    <!-- What I do: one statement, lit word by word as you scroll -->
+    <section class="kb-home-sec kb-home-intro" id="what-i-do" data-cat-section="So, what does she do? Glad you asked.">
+      <p class="kb-label">So, what do I even do?</p>
+      <h2 class="kb-title kb-home-statement" data-cat="Messy research in, clear actions out. Like a very tidy cat.">My sweet spot: finding patterns in messy research and turning them into clear actions and lovely UI.</h2>
+      <ul class="kb-home-chips" data-cat="Her whole toolbox. No hairballs inside.">
         <li>Product Design</li><li>UI Design</li><li>Hi-fi Prototyping</li><li>AI in workflow</li><li>Systems Thinking</li><li>UX Research</li>
       </ul>
     </section>
 
-    <section class="work" id="work" data-cat-section="Pick a card. Any card. Click it.">
-      <h2 class="section-title">My Work</h2>
-      <div class="cards">
-        <a class="card card--housing" href="work/photo-quality.html" data-cat="Psst… this one untangles blurry listing photos. Open it?">
-          <div class="card-top"><span class="card-kind">Case study</span><svg class="card-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
-          <div class="card-head"><img class="card-logo" src="assets/housing/Logo.png" alt="Housing.com" width="179" height="179"><h3 class="card-title">Photo Quality Pipeline</h3></div>
-          <ul class="card-tags"><li>Proptech</li><li>Systems thinking</li></ul>
-          <div class="card-media has-image">
-            <img class="mockup" src="assets/housing/hero-mockup.png" alt="Housing.com seller flow: the Add Photos screen with room coverage, uploaded images and upload tips" loading="lazy" width="1556" height="1736">
-          </div>
+    <!-- Work -->
+    <section class="kb-home-sec kb-home-work" id="work" data-cat-section="Pick a card. Any card. Click it.">
+      <h2 class="kb-title">My Work</h2>
+      <div class="kb-home-cards">
+        <a class="proj" href="work/photo-quality.html" data-cat="Psst… this one untangles blurry listing photos. Open it?">
+          <div class="proj-media proj-media--tablet"><img src="assets/housing/hero-mockup.png" alt="Housing.com seller flow: the Add Photos screen with room coverage, uploaded images and upload tips" loading="lazy" width="1556" height="1736"></div>
+          <div class="proj-head"><h3 class="proj-title">Photo Quality Pipeline <span class="proj-kind">Case study</span></h3><span class="proj-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>
+          <p class="proj-desc">An end-to-end audit of how a property photo travels from a broker's phone to a buyer's screen, and a strategy to build quality in from the first upload.</p>
+          <ul class="proj-tags"><li>Proptech</li><li>Systems thinking</li></ul>
         </a>
-        <a class="card card--snapp" href="work/snapp.html" data-cat="News, but immersive. Go on, click it. I dare you.">
-          <div class="card-top"><span class="card-kind">Project</span><svg class="card-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
-          <div class="card-head"><h3 class="card-title">Snapp: An Immersive<br>News Companion</h3></div>
-          <ul class="card-tags"><li>Media app</li></ul>
-          <div class="card-media has-image">
-            <div class="mockup mockup-pair">
-          <img src="assets/snapp/snapp-card.png" alt="The Snapp home screen on a phone: a greeting for Rita, daily story circles and a purple featured news card" loading="lazy" width="761" height="1500">
-          <img src="assets/snapp/snapp-card-2.png" alt="A second Snapp home screen in portrait" loading="lazy" width="761" height="1500">
-        </div>
-          </div>
+        <a class="proj" href="work/snapp.html" data-cat="News, but immersive. Go on, click it. I dare you.">
+          <div class="proj-media proj-media--pair"><img src="assets/snapp/snapp-card.png" alt="The Snapp home screen on a phone: a greeting for Rita, daily story circles and a purple featured news card" loading="lazy" width="761" height="1500"><img src="assets/snapp/snapp-card-2.png" alt="A second Snapp home screen in portrait" loading="lazy" width="761" height="1500"></div>
+          <div class="proj-head"><h3 class="proj-title">Snapp: An Immersive News Companion <span class="proj-kind">Project</span></h3><span class="proj-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>
+          <p class="proj-desc">Endless headlines at 2 AM. World-changing events that feel flat. Important stories buried under clickbait.</p>
+          <ul class="proj-tags"><li>Media app</li></ul>
         </a>
-        <a class="card card--icon" href="work/icon-studio.html" data-cat="She taught Claude to draw icons. I'm only mildly jealous.">
-          <div class="card-top"><span class="card-kind">Claude skill</span><svg class="card-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
-          <div class="card-head"><h3 class="card-title">Icon Studio: A Skill That Builds Icon Libraries</h3></div>
-          <ul class="card-tags"><li>AI workflow</li><li>Design systems</li></ul>
-          <div class="card-media has-image">
-            <div class="mockup mockup-icons">
-              <p class="mi-big">282 icons</p>
-              <p class="mi-sub">3 styles, each locked to one rules file</p>
-              <img src="assets/icon-studio/tiles-840.png?v=2" srcset="assets/icon-studio/tiles-420.png?v=2 420w, assets/icon-studio/tiles-840.png?v=2 840w, assets/icon-studio/tiles.png?v=2 1124w" sizes="(max-width: 900px) 80vw, 330px" alt="Six icon tiles from the three styles: a burger and a cocktail, a compass and a camera, a ringed planet and a rocket" loading="lazy" width="1124" height="221">
-            </div>
-          </div>
+        <a class="proj" href="work/icon-studio.html" data-cat="She taught Claude to draw icons. I'm only mildly jealous.">
+          <div class="proj-media proj-media--sheet"><img src="assets/icon-studio/preview-restaurant-folk.png" alt="Restaurant Folk Icons: 24 flat two-tone folk icons, such as a burger, a cocktail and a croissant" loading="lazy" width="1512" height="592"></div>
+          <div class="proj-head"><h3 class="proj-title">Icon Studio: A Skill That Builds Icon Libraries <span class="proj-kind">Claude skill</span></h3><span class="proj-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>
+          <p class="proj-desc">I built a Claude skill that turns a style and an icon list into a consistent icon set, then used it to make three libraries in three very different styles.</p>
+          <ul class="proj-tags"><li>AI workflow</li><li>Design systems</li></ul>
         </a>
-        <div class="card card--zinara card--soon" role="button" tabindex="0" aria-label="Zinara: Redesign to Improve Conversions. Coming soon." data-cat="Zinara. Still being polished." data-cat-click="Coming soon! Zinara is still being polished.">
-          <div class="card-top"><span class="card-kind">Case study</span><span class="card-soon">Coming soon</span></div>
-          <div class="card-head"><h3 class="card-title">Zinara: Redesign to<br>Improve Conversions</h3></div>
-          <ul class="card-tags"><li>UX / UI</li><li>E-commerce</li></ul>
-          <div class="card-media has-image">
-            <img class="mockup mockup-wide" src="assets/zinara/thumb-zinara-card.png?v=4" alt="Zinara's redesigned product page on desktop and on a phone, with a gold pendant overlapping the browser window" loading="lazy" width="1100" height="970">
-          </div>
+        <div class="proj proj--soon" role="button" tabindex="0" aria-label="Zinara: Redesign to Improve Conversions. Coming soon." data-cat="Zinara. Still being polished." data-cat-click="Coming soon! Zinara is still being polished.">
+          <div class="proj-media proj-media--wide"><img src="assets/zinara/thumb-zinara-card.png?v=4" alt="Zinara's redesigned product page on desktop and on a phone" loading="lazy" width="1100" height="970"></div>
+          <div class="proj-head"><h3 class="proj-title">Zinara: Redesign to Improve Conversions <span class="proj-kind">Case study</span></h3><span class="proj-soon">Coming soon</span></div>
+          <p class="proj-desc">A redesign of the home, listing and product pages for a lab-grown diamond brand, so a first-time buyer can understand the materials, believe the price and pick a piece on their phone.</p>
+          <ul class="proj-tags"><li>UX / UI</li><li>E-commerce</li></ul>
         </div>
       </div>
     </section>
-    <section class="about" id="about" data-cat-section="Ah, the lore.">
-      <h2 class="section-title">Less noise, more signal</h2>
-      <p class="lede">Good design whispers, it doesn't shout. I believe in intentional minimalism, deep thinking, and making technology feel invisible. Currently diving back into books while embracing AI as a thoughtful design partner.</p>
-      <p class="quote" data-cat="Less noise, more signal. Unlike my 5am meowing.">"Good design is as minimal design as possible." <span>Dieter Rams</span></p>
 
-      <div class="facts">
-        <div class="fact" data-cat="Interns, freelancers, one very supervised cat. Hire her already!">
+    <!-- About -->
+    <section class="kb-home-sec kb-home-about" id="about" data-cat-section="Ah, the lore.">
+      <h2 class="kb-title kb-grad">Less noise, more signal</h2>
+      <p class="kb-text kb-home-lede">Good design whispers, it doesn't shout. I believe in intentional minimalism, deep thinking, and making technology feel invisible. Currently diving back into books while embracing AI as a thoughtful design partner.</p>
+      <figure class="kb-impact kb-home-quote" data-cat="Less noise, more signal. Unlike my 5am meowing.">
+        <blockquote class="kb-impact__title">&ldquo;Good design is as minimal design as possible.&rdquo;</blockquote>
+        <figcaption class="kb-impact__text">Dieter Rams</figcaption>
+      </figure>
+
+      <div class="kb-home-facts">
+        <div class="kb-card kb-fact" data-cat="Interns, freelancers, one very supervised cat. Hire her already!">
           <h3>Experience</h3>
           <ul>
             <li><strong>Housing.com (REA India)</strong><span>Product Design Intern</span><time>Jan 2026 – Jul 2026</time></li>
@@ -137,7 +131,7 @@
             <li><strong>Edmo</strong><span>UX Design Intern</span><time>Jun 2025 – Aug 2025</time></li>
           </ul>
         </div>
-        <div class="fact" data-cat="Straight-A in naps. She's done a bit better than that.">
+        <div class="kb-card kb-fact" data-cat="Straight-A in naps. She's done a bit better than that.">
           <h3>Education</h3>
           <ul>
             <li><strong>Delhi Technological University (DTU)</strong><span>M.Des, Interaction Design</span><time>2024 – 2026</time></li>
@@ -146,7 +140,7 @@
             <li><strong>Delhi Public School, Bhilai</strong><span>12th</span></li>
           </ul>
         </div>
-        <div class="fact fact-wide">
+        <div class="kb-card kb-fact kb-fact--wide">
           <h3>Achievements</h3>
           <ul>
             <li><strong>Mercedes-Benz Innovation Contest '23</strong><span>Speculative Retail Experience Design, Winner</span><time>May 2023</time></li>
@@ -155,15 +149,19 @@
       </div>
     </section>
 
-    <section class="contact" id="contact" data-cat-section="Okay, say hello. I'll supervise.">
-      <h2 class="section-title">Let's start creating together</h2>
-      <p class="lede">I'm always up for a conversation about design challenges, book recommendations, or the perfect coffee brewing method. Let's create something thoughtful together.</p>
-      <p class="availability" data-cat="Open to full-time roles. I'm open to full-time treats.">Open to full-time Product Design roles. Get in touch: <a href="mailto:ad.arundhuti@gmail.com">ad.arundhuti@gmail.com</a></p>
-      <ul class="socials">
-        <li><a data-cat="The serious one. I wear a tiny tie here." href="https://www.linkedin.com/in/arundhuti-dey/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a data-cat="Her doodles live here. Please follow. For the cat." href="https://www.instagram.com/_.artwistic._/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://docs.google.com/document/d/1sIkN3kRF_73N49arxBExMV7HDi7-UoTgG84oeDyuAas/edit?tab=t.0" target="_blank" rel="noopener">Resume</a></li>
-      </ul>
+    <!-- Contact: the closing card -->
+    <section class="kb-home-sec kb-home-contact" id="contact" data-cat-section="Okay, say hello. I'll supervise.">
+      <div class="kb-impact kb-home-cta">
+        <p class="kb-impact__text">Open to full-time Product Design roles</p>
+        <h2 class="kb-impact__title">Let's start creating together</h2>
+        <div class="kb-impact__body"><p>I'm always up for a conversation about design challenges, book recommendations, or the perfect coffee brewing method. Let's create something thoughtful together.</p></div>
+        <a class="kb-pill kb-home-mail" href="mailto:ad.arundhuti@gmail.com" data-cat="Open to full-time roles. I'm open to full-time treats.">ad.arundhuti@gmail.com</a>
+        <ul class="kb-home-socials">
+          <li><a data-cat="The serious one. I wear a tiny tie here." href="https://www.linkedin.com/in/arundhuti-dey/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a data-cat="Her doodles live here. Please follow. For the cat." href="https://www.instagram.com/_.artwistic._/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://docs.google.com/document/d/1sIkN3kRF_73N49arxBExMV7HDi7-UoTgG84oeDyuAas/edit?tab=t.0" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </div>
     </section>
   </main>
 
@@ -178,18 +176,7 @@
     }
   </script>
   <noscript><p class="noscript">This page uses WebGL to render the hero. Please enable JavaScript.</p></noscript>
-  <script>
-    // hamburger menu (phones): toggle, close on link tap / Escape
-    (function () {
-      var header = document.querySelector('.nav'), btn = document.getElementById('menu-toggle');
-      function set(open) { header.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
-      btn.addEventListener('click', function () { set(!header.classList.contains('open')); });
-      document.getElementById('site-nav').addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-    })();
-  </script>
   <script type="module" src="js/main.js?v=7"></script>
   <script type="module" src="js/cat.js?v=4"></script>
-  <script type="module" src="js/pixels.js?v=8"></script>
 </body>
 </html>

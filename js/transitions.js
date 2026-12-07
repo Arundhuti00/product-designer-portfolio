@@ -36,7 +36,7 @@
   const HOME = [
     '.greeting', '#reveal .body-copy', '#reveal .phrases', '#reveal .actions', '.tag', '#stage',
     '.intro-section > *',
-    '.work .section-title', '.work .card',
+    '.work .section-title', '.work .card', '.work .proj',
     '.about .section-title', '.about .lede', '.about .quote', '.about .fact',
     '.contact > *', '.footer',
   ].join(',');
@@ -45,7 +45,10 @@
   let els = [];
 
   function init() {
-    const sel = document.getElementById('hero') ? HOME : INNER;
+    const cs3 = document.body.classList.contains('cs3-page') || document.body.classList.contains('kb-page');   // v3/v4 case studies run their own scroll reveals (js/cs3.js, js/cs4.js)
+    const home = !!document.getElementById('hero');
+    const HERO = ['.greeting', '#reveal .body-copy', '#reveal .phrases', '#reveal .actions', '.tag', '#stage', '.footer'].join(',');
+    const sel = home ? (cs3 ? HERO : HOME) : cs3 ? '.footer' : INNER;   // the v2 home (kb-page) animates its own sections (js/cs4.js)
     els = [...document.querySelectorAll(sel)];
     els.forEach((el) => {
       el.classList.add('lf', 'lf-pre');
@@ -67,6 +70,7 @@
       if (el.getBoundingClientRect().top < vh * 0.95) reveal(el, Math.min(order++, 8) * 80);   // on screen now: staggered entrance
       else io.observe(el);                                                                      // further down: when scrolled to
     });
+    if (cs3) document.querySelectorAll(home ? 'main > section:not(.hero)' : 'main > *').forEach((el) => { el.classList.add('lf'); els.push(el); });   // they still fade out when you leave
   }
 
   function reveal(el, delay) {

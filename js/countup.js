@@ -4,7 +4,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   function init() {
-    const items = [...document.querySelectorAll('.cs-stat strong')].map((el) => {
+    const items = [...document.querySelectorAll('.cs-stat strong, .cs3-stat strong, .kb-stat strong')].map((el) => {
       const text = el.textContent.trim();
       const m = text.match(/(\d+(?:\.\d+)?)/);
       if (!m) return null;
