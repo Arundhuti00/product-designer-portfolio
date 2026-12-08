@@ -6,8 +6,10 @@
 /* ---------- hero: the tagline, phrases and buttons in the new type ---------- */
 .kb-home .hero { background: none; }
 .kb-home .reveal .body-copy { font-family: var(--kb-head); font-weight: 600; letter-spacing: -0.025em; line-height: 1.18; color: var(--kb-ink); }
-.kb-home .reveal .phrases { gap: 8px; margin-top: 22px; font: 500 14px/18px var(--kb-body); color: var(--kb-ink-72); }
-.kb-home .reveal .phrases li { padding: 6px 14px; border-radius: 999px; background: #ececef; }
+.kb-home .reveal .phrases { gap: 8px; margin-top: 22px; font: 600 14px/18px var(--kb-body); }
+/* squarish chips with soft corners; the text carries the gradient (a deeper pink at the end, so it reads on the grey) */
+.kb-home .reveal .phrases li { padding: 7px 14px; border-radius: 8px; background: #ececef; }
+.kb-home .reveal .phrases li span { background: linear-gradient(135deg, #1e1442 0%, #5b3fa6 50%, #b02a6a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .kb-home .reveal .phrases li + li { border-left: 0; }
 .kb-home .reveal .actions { gap: 10px; margin-top: 28px; }
 .kb-home .reveal .actions .kb-pill { padding: 12px 22px; font-size: 15px; box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.35); }
@@ -29,7 +31,7 @@
 
 /* work: two columns; the right column runs a little behind the left as you scroll (--par, cs4.js),
    and each card tilts towards the cursor (--rx / --ry) */
-.kb-home-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 980px; margin: 48px auto 0; padding-bottom: 72px; text-align: left; }   /* room for the lowered right column */
+.kb-home-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 980px; margin: 48px auto 0; padding-bottom: 120px; text-align: left; }   /* room for the lowered right column */
 .kb-home-cards .proj { transform: translateY(var(--par, 0px)) perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: translate 0.4s cubic-bezier(.22, 1, .36, 1), box-shadow 0.4s, transform 0.5s cubic-bezier(.22, 1, .36, 1); }
 .kb-home-cards .proj.is-tilting { transition: translate 0.4s cubic-bezier(.22, 1, .36, 1), box-shadow 0.4s, transform 0.12s linear; }
 .kb-home-cards .proj-title { font-family: var(--kb-head); font-weight: 600; letter-spacing: -0.02em; }
@@ -66,6 +68,8 @@
 .kb-home .footer { padding-top: 0; }
 
 /* ---------- phones ---------- */
+/* the tag sits under the name on phones: put it in front of the 3D letters there, so their shadow never covers it */
+@media (max-width: 699px) { .kb-home .tag { z-index: 1; } }
 @media (max-width: 760px) {
   .kb-home-cards, .kb-home-facts { grid-template-columns: 1fr; }
   .kb-fact--wide { grid-column: auto; }

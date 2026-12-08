@@ -243,7 +243,7 @@
   update();
 })();
 
-// ---- home cards: tilt towards the cursor; the right-hand column sits lower and drifts up as one block ----
+// ---- home cards: tilt towards the cursor; the right-hand column floats up out of step with the scroll ----
 (function () {
   var cards = [].slice.call(document.querySelectorAll('.kb-home-cards .proj'));
   if (!cards.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -265,15 +265,24 @@
   var wide = matchMedia('(min-width: 761px)');
   var queued = false;
   var grid = cards[0].parentElement;
-  function frame() {
-    queued = false;
-    // one offset for the whole right column (so the gap between its cards stays even): it sits 72px lower
-    // than the left column and eases up to 32px as the grid scrolls through the window
+  // one offset for the whole right column (so the gap between its cards stays even). It starts 120px lower than
+  // the left column and rises to 40px above it as the grid scrolls through the window, and it eases towards that
+  // target instead of locking to the scroll, so it trails a little behind: an asynchronous, floaty column
+  var cur = null, raf = 0;
+  function target() {
+    if (!wide.matches) return 0;
     var r = grid.getBoundingClientRect();
     var p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
-    var off = wide.matches ? (72 - p * 40).toFixed(1) + 'px' : '0px';
-    cards.forEach(function (c, i) { c.style.setProperty('--par', i % 2 ? off : '0px'); });
+    return 120 - p * 160;
   }
+  function apply(v) { cards.forEach(function (c, i) { c.style.setProperty('--par', i % 2 ? v.toFixed(1) + 'px' : '0px'); }); }
+  function step() {
+    var t = target();
+    cur = cur === null ? t : cur + (t - cur) * 0.1;
+    apply(cur);
+    raf = Math.abs(t - cur) > 0.3 ? requestAnimationFrame(step) : 0;
+  }
+  function frame() { queued = false; if (!raf) raf = requestAnimationFrame(step); }
   addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
   addEventListener('resize', frame);
   frame();

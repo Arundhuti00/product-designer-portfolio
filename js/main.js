@@ -211,7 +211,7 @@ function placeTags() {
   let tagExtra = 0;
   if (narrow) {
     const nameBottom = toScreen(0, Math.min(...bodies.map((b) => b.homeY - b.h / 2))).y;
-    tagBadge.style.transform = `translate(${hero.clientWidth / 2}px, ${nameBottom + 10}px) translate(-50%, 0)`;
+    tagBadge.style.transform = `translate(${hero.clientWidth / 2}px, ${nameBottom + 24}px) translate(-50%, 0)`;   // clear of the letters' bevel and shadow
     tagExtra = tagBadge.offsetHeight + 4;
   } else {
     const p = toScreen(first.homeX - first.w * 0.5, first.homeY + first.h * 0.5);

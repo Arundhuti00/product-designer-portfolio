@@ -76,8 +76,8 @@
           <p class="kb-label">The short version</p>
           <div class="kb-steps" data-cat="The short version. Tap a card to jump to that chapter.">
             <a class="kb-step is-lead" href="#gap"><span class="kb-step__num">01</span><span class="kb-step__title">Poor photos</span><span class="kb-step__desc">Buyers see dark, blurry and badly cropped images.</span><span class="kb-step__go">The gap</span></a>
-            <a class="kb-step" href="#task"><span class="kb-step__num">02</span><span class="kb-step__title">Fix the fragmented pipeline</span><span class="kb-step__desc">Four stages, different teams, no end-to-end ownership.</span><span class="kb-step__go">The task</span></a>
-            <a class="kb-step" href="#process"><span class="kb-step__num">03</span><span class="kb-step__title">System-level fix</span><span class="kb-step__desc">Prevent, Preserve, Present.</span><span class="kb-step__go">The process</span></a>
+            <a class="kb-step" href="#process"><span class="kb-step__num">02</span><span class="kb-step__title">System-level fix</span><span class="kb-step__desc">Prevent, Preserve, Present.</span><span class="kb-step__go">The process</span></a>
+            <a class="kb-step" href="#approach"><span class="kb-step__num">03</span><span class="kb-step__title">Fix the fragmented pipeline</span><span class="kb-step__desc">Four stages, different teams, no end-to-end ownership.</span><span class="kb-step__go">The approach</span></a>
             <a class="kb-step" href="#outcome"><span class="kb-step__num">04</span><span class="kb-step__title">Two solutions went forward.</span><span class="kb-step__desc">Guided upload and standardised rendering.</span><span class="kb-step__go">The outcome</span></a>
           </div>
         </section>
@@ -127,8 +127,65 @@
           </div>
         </section>
 
-        <!-- 02 · The task -->
-        <section class="kb-section kb-section--feature" id="task" data-toc="The task">
+        <!-- 02 · The process -->
+        <section class="kb-section" id="process" data-toc="The process">
+          <div class="kb-prose">
+            <h2 class="kb-title">Make every photo look right, everywhere.</h2>
+            <p class="kb-text">I stopped looking at individual images and followed one through the systems that processed it before reaching a buyer.</p>
+          </div>
+
+          <div class="kb-sub">
+            <p class="kb-label">Mapping the image lifecycle</p>
+            <h3 class="kb-subtitle">Four stages. Four user groups. No single owner of the end-to-end experience.</h3>
+          </div>
+          <figure class="kb-wide kb-map" data-cat="One broker, one upload, four systems. Follow the numbers.">
+            <div class="kb-frame"><img src="../assets/housing/Process.png" alt="Process map: a broker uploads a listing, then either uploads already-clicked photos or opts in for self verification and clicks live photos (1). The image is processed and uploaded to the database (2), verification runs for approval, rejection and tags, optimisation happens on the fly (3), and the image is rendered across listings (4)." width="1920" height="958" loading="lazy"></div>
+            <ol class="kb-flow" aria-label="The four stages a photo passes through">
+              <li class="kb-cap"><b>Upload</b><span>Owner / broker, Design</span></li>
+              <li class="kb-cap"><b>Verification</b><span>Data Quality team</span></li>
+              <li class="kb-cap"><b>Optimisation</b><span>Engineering</span></li>
+              <li class="kb-cap"><b>Rendering</b><span>Product / Design</span></li>
+            </ol>
+          </figure>
+
+          <div class="kb-sub">
+            <h3 class="kb-subtitle">What I found at each stage</h3>
+          </div>
+          <ol class="kb-grid kb-grid--2 kb-stages">
+            <li class="kb-card kb-stage" data-cat="Five ways in. Cats only need one door.">
+              <p class="kb-stage__tag">Upload</p>
+              <p class="kb-metric"><strong class="kb-grad">5</strong><span>upload entry points</span></p>
+              <h4>Five ways in, five different sets of rules.</h4>
+              <p>One flow locked orientation and room order. Another had no rules at all.</p>
+            </li>
+            <li class="kb-card kb-stage">
+              <p class="kb-stage__tag">Verification</p>
+              <p class="kb-metric"><strong class="kb-grad">~5 min</strong><span>review time per listing</span></p>
+              <h4>A strong audit, running too late.</h4>
+              <p>Manual checks caught poor images, but only after upload.</p>
+            </li>
+            <li class="kb-card kb-stage">
+              <p class="kb-stage__tag">Optimisation</p>
+              <p class="kb-metric"><strong class="kb-grad">~15</strong><span>compression variants</span></p>
+              <h4>Variants, but no rules.</h4>
+              <p>No consistent mapping between image variants and their intended placements. A sharp original could reach buyers as a blurry thumbnail.</p>
+            </li>
+            <li class="kb-card kb-stage" data-cat="Thirty-nine ratios. I only have one: loaf.">
+              <p class="kb-stage__tag">Rendering</p>
+              <p class="kb-metric"><strong class="kb-grad">~39 web | ~32 mobile</strong><span>ratios</span></p>
+              <h4>39 ratios for one photo?</h4>
+              <p>Up to five on the home page alone. The same photo looked different everywhere.</p>
+            </li>
+          </ol>
+
+          <div class="kb-sub">
+            <h3 class="kb-subtitle">Translating findings into design decisions</h3>
+            <p class="kb-text">I stopped looking at individual images and followed one through the systems that processed it before reaching a buyer.</p>
+          </div>
+        </section>
+
+        <!-- 03 · The approach -->
+        <section class="kb-section kb-section--feature" id="approach" data-toc="The approach">
           <div class="kb-prose">
             <h2 class="kb-title kb-grad">Build quality in, starting at the first upload.</h2>
             <p class="kb-text">Instead of relying on checks at the end, I proposed three interventions across the image lifecycle.</p>
@@ -186,63 +243,6 @@
               <div class="kb-frame kb-frame--sheet"><img src="../assets/housing/S3c.jpg" alt="The rendering rules, part 3: thumb continuity, where the primary image stays the same from the search results page to the property page" width="1364" height="1220" loading="lazy"></div>
               <figcaption class="kb-cap"><b>One cover photo</b><span>From search to property page.</span></figcaption>
             </figure>
-          </div>
-        </section>
-
-        <!-- 03 · The process -->
-        <section class="kb-section" id="process" data-toc="The process">
-          <div class="kb-prose">
-            <h2 class="kb-title">Make every photo look right, everywhere.</h2>
-            <p class="kb-text">I stopped looking at individual images and followed one through the systems that processed it before reaching a buyer.</p>
-          </div>
-
-          <div class="kb-sub">
-            <p class="kb-label">Mapping the image lifecycle</p>
-            <h3 class="kb-subtitle">Four stages. Four user groups. No single owner of the end-to-end experience.</h3>
-          </div>
-          <figure class="kb-wide kb-map" data-cat="One broker, one upload, four systems. Follow the numbers.">
-            <div class="kb-frame"><img src="../assets/housing/Process.png" alt="Process map: a broker uploads a listing, then either uploads already-clicked photos or opts in for self verification and clicks live photos (1). The image is processed and uploaded to the database (2), verification runs for approval, rejection and tags, optimisation happens on the fly (3), and the image is rendered across listings (4)." width="1920" height="958" loading="lazy"></div>
-            <ol class="kb-flow" aria-label="The four stages a photo passes through">
-              <li class="kb-cap"><b>Upload</b><span>Owner / broker, Design</span></li>
-              <li class="kb-cap"><b>Verification</b><span>Data Quality team</span></li>
-              <li class="kb-cap"><b>Optimisation</b><span>Engineering</span></li>
-              <li class="kb-cap"><b>Rendering</b><span>Product / Design</span></li>
-            </ol>
-          </figure>
-
-          <div class="kb-sub">
-            <h3 class="kb-subtitle">What I found at each stage</h3>
-          </div>
-          <ol class="kb-grid kb-grid--2 kb-stages">
-            <li class="kb-card kb-stage" data-cat="Five ways in. Cats only need one door.">
-              <p class="kb-stage__tag">Upload</p>
-              <p class="kb-metric"><strong class="kb-grad">5</strong><span>upload entry points</span></p>
-              <h4>Five ways in, five different sets of rules.</h4>
-              <p>One flow locked orientation and room order. Another had no rules at all.</p>
-            </li>
-            <li class="kb-card kb-stage">
-              <p class="kb-stage__tag">Verification</p>
-              <p class="kb-metric"><strong class="kb-grad">~5 min</strong><span>review time per listing</span></p>
-              <h4>A strong audit, running too late.</h4>
-              <p>Manual checks caught poor images, but only after upload.</p>
-            </li>
-            <li class="kb-card kb-stage">
-              <p class="kb-stage__tag">Optimisation</p>
-              <p class="kb-metric"><strong class="kb-grad">~15</strong><span>compression variants</span></p>
-              <h4>Variants, but no rules.</h4>
-              <p>No consistent mapping between image variants and their intended placements. A sharp original could reach buyers as a blurry thumbnail.</p>
-            </li>
-            <li class="kb-card kb-stage" data-cat="Thirty-nine ratios. I only have one: loaf.">
-              <p class="kb-stage__tag">Rendering</p>
-              <p class="kb-metric"><strong class="kb-grad">~39 web | ~32 mobile</strong><span>ratios</span></p>
-              <h4>39 ratios for one photo?</h4>
-              <p>Up to five on the home page alone. The same photo looked different everywhere.</p>
-            </li>
-          </ol>
-
-          <div class="kb-sub">
-            <h3 class="kb-subtitle">Translating findings into design decisions</h3>
-            <p class="kb-text">I stopped looking at individual images and followed one through the systems that processed it before reaching a buyer.</p>
           </div>
         </section>
 
@@ -312,8 +312,8 @@
       <aside class="kb-toc" aria-label="Chapters">
         <ol>
           <li><a href="#gap"><i aria-hidden="true"></i>The gap</a></li>
-          <li><a href="#task"><i aria-hidden="true"></i>The task</a></li>
           <li><a href="#process"><i aria-hidden="true"></i>The process</a></li>
+          <li><a href="#approach"><i aria-hidden="true"></i>The approach</a></li>
           <li><a href="#outcome"><i aria-hidden="true"></i>The outcome</a></li>
           <li><a href="#takeaway"><i aria-hidden="true"></i>What I took away</a></li>
         </ol>
