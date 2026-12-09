@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Mulish:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css?v=60">
-  <link rel="stylesheet" href="../css/case-study-v4.css?v=51">
+  <link rel="stylesheet" href="../css/case-study-v4.css?v=53">
   <script src="../js/transitions.js?v=5"></script>
   <script src="../js/countup.js?v=3"></script>
   <script src="../js/cs4.js?v=12" defer></script>
@@ -82,9 +82,9 @@
             <p class="kb-chip kb-chip--center">10 interviews &middot; 30 surveys &middot; industry reports</p>
           </div>
           <div class="kb-grid kb-grid--3 kb-mid kb-stats">
-            <div class="kb-card kb-stat"><strong class="kb-grad">Only 5%</strong><p>of Indians paid for online news in 2023.</p><small>Source [1]</small></div>
-            <div class="kb-card kb-stat"><strong class="kb-grad">39%</strong><p>avoid news because it's boring or negative, up 3 points year-on-year.</p><small>Source [2]</small></div>
-            <div class="kb-card kb-stat"><strong class="kb-grad">Only 10%</strong><p>News apps hold just 10% of India's digital news market.</p><small>Industry reports</small></div>
+            <div class="kb-card kb-stat"><strong class="kb-grad">Only 5%</strong><p>of Indians paid for online news in 2023.</p><small><a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2024" target="_blank" rel="noopener">Reuters Institute, Digital News Report 2024</a></small></div>
+            <div class="kb-card kb-stat"><strong class="kb-grad">39%</strong><p>avoid news because it's boring or negative, up 3 points year-on-year.</p><small><a href="https://www.dnpa.co.in/files/dnpa/media/files/2024/12/12/digital-news-publishing_interactive.pdf" target="_blank" rel="noopener">DNPA, Digital News Publishing report</a></small></div>
+            <div class="kb-card kb-stat"><strong class="kb-grad">Only 10%</strong><p>News apps hold just 10% of India's digital news market.</p><small><a href="https://www.dnpa.co.in/files/dnpa/media/files/2024/12/12/digital-news-publishing_interactive.pdf" target="_blank" rel="noopener">DNPA, Digital News Publishing report</a></small></div>
           </div>
           <div class="kb-grid kb-grid--2 kb-mid">
             <figure class="kb-cell">
@@ -224,6 +224,9 @@
           </div>
           </div>
           </div>
+          <p class="kb-cta-row" data-cat="Go on, click through it. Nobody gets hurt.">
+            <a class="kb-pill is-dark" href="https://www.figma.com/proto/PvD7rEOZsVe7ASFi4jFb8T/AR-News-App?node-id=574-9526&amp;viewport=1%2C224%2C0.08&amp;t=BwM9rEWvNTq11qSy-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=574%3A9178&amp;show-proto-sidebar=1&amp;page-id=574%3A9176" target="_blank" rel="noopener">Open the Figma prototype <svg class="kb-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+          </p>
         </section>
 
         <!-- 03 · The process -->
@@ -391,8 +394,9 @@
         if (scrolly) {
           step = Math.round(innerHeight * 0.6);
           wrap.style.setProperty('--sy-off', OFF + 'px');
-          wrap.style.height = (innerHeight - OFF + step * n) + 'px';
           wrap.classList.add('is-scrolly');
+          // the stage is only as tall as the tabs and panel, so nothing but the scroll distance is added below it
+          wrap.style.height = (wrap.querySelector('.kb-scrolly__in').offsetHeight + step * n) + 'px';
         }
         update();
       }

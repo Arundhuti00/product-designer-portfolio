@@ -668,7 +668,7 @@
 }
 
 /* ---------- Snapp "The answer": the mode tabs pin to the window and follow the scroll (wide screens; js sets the height) ---------- */
-.kb-scrolly.is-scrolly .kb-scrolly__in { position: sticky; top: var(--sy-off, 72px); height: calc(100vh - var(--sy-off, 72px)); padding-top: 20px; box-sizing: border-box; }   /* pinned just under the top bar; the small padding is the only gap above the tabs */
+.kb-scrolly.is-scrolly .kb-scrolly__in { position: sticky; top: var(--sy-off, 72px); padding-top: 20px; }   /* pinned just under the top bar; the small padding is the only gap above the tabs */
 .kb-scrolly.is-scrolly .kb-modes { margin-top: 0; }
 
 /* the "Fumble" card on the Snapp page: a quick jittery shake, then a long pause, again and again, like a "no" */
@@ -689,3 +689,10 @@
 @media (prefers-reduced-motion: reduce) {
   .kb-page .sa-in.kb-fumble { animation: var(--sa-name, saRise) var(--sa-dur, 0.9s) cubic-bezier(.22, 1, .36, 1) var(--sa-d, 0ms) backwards; }
 }
+
+/* source links under the stat cards, and a call-to-action row */
+.kb-stat small a { color: inherit; text-decoration: underline; text-decoration-color: rgba(17, 17, 18, 0.3); text-underline-offset: 3px; transition: color 0.2s, text-decoration-color 0.2s; }
+.kb-stat small a:hover { color: #5b3fa6; text-decoration-color: #5b3fa6; }
+.kb-cta-row { display: flex; justify-content: center; margin: 40px 0 0; }
+.kb-pill .kb-go { flex: none; width: 14px; height: 14px; margin-left: 6px; transition: translate 0.25s; }
+.kb-pill:hover .kb-go { translate: 2px 0; }
