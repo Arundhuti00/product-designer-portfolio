@@ -25,7 +25,7 @@
   --color-white: #ffffff;
   --color-neutral-900: #111112;
   --color-neutral-700: #3f3f46;
-  --color-neutral-500: #77777e;
+  --color-neutral-500: #5f5f68;   /* secondary text, darkened for contrast over the grid */
   --color-neutral-200: rgba(17, 17, 18, 0.1);
   --color-neutral-100: #f3f3f4;
   --color-neutral-50: #fafafa;
