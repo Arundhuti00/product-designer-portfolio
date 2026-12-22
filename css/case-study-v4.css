@@ -691,8 +691,77 @@
 }
 
 /* source links under the stat cards, and a call-to-action row */
-.kb-stat small a { color: inherit; text-decoration: underline; text-decoration-color: rgba(17, 17, 18, 0.3); text-underline-offset: 3px; transition: color 0.2s, text-decoration-color 0.2s; }
-.kb-stat small a:hover { color: #5b3fa6; text-decoration-color: #5b3fa6; }
 .kb-cta-row { display: flex; justify-content: center; margin: 40px 0 0; }
 .kb-pill .kb-go { flex: none; width: 14px; height: 14px; margin-left: 6px; transition: translate 0.25s; }
 .kb-pill:hover .kb-go { translate: 2px 0; }
+
+/* ---------- Photo Quality: competitor comparison ---------- */
+.kb-table--compare { min-width: 820px; }
+.kb-table--compare thead th:nth-child(2), .kb-table--compare tbody td:nth-child(2) { background: rgba(91, 63, 166, 0.05); }   /* Housing.com's column stands out */
+.kb-table--compare thead th:nth-child(2) { color: #5b3fa6; }
+.kb-table--compare tbody th { width: 150px; }
+.kb-table--compare td { position: relative; padding-left: 38px; }
+.kb-table--compare td i, .kb-key i { position: absolute; left: 18px; top: 21px; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; }
+.is-good > i, .is-good i { background: #5b3fa6; }
+.is-mixed > i, .is-mixed i { background: #fff; border: 2px solid #5b3fa6; }
+.is-gap > i, .is-gap i { background: #d93a7e; }
+.kb-key { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; font: 400 14.5px/20px var(--kb-body); color: var(--kb-ink-40); }
+.kb-key span { position: relative; padding-left: 18px; }
+.kb-key i { left: 0; top: 5px; }
+.kb-others { margin: 32px 0 0; padding: 0; list-style: none; }
+.kb-others .kb-stage p:not(.kb-stage__tag) { font: 400 14px/1.55 var(--kb-body); color: var(--kb-ink-62); }
+.kb-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; }
+/* every link on the case studies: the Etsy card's purple, underlined */
+.kb-links a, .kb-stat small a, .kb-table--compare td a { font: 500 14.5px/20px var(--kb-head); color: #5b3fa6; text-decoration: underline; text-decoration-color: rgba(91, 63, 166, 0.35); text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
+.kb-links a:hover, .kb-stat small a:hover, .kb-table--compare td a:hover { text-decoration-color: #5b3fa6; }
+.kb-others__take { background: linear-gradient(135deg, #17102f, #3b2a78); }
+.kb-others__take .kb-stage__tag { color: #f8cadc; }
+.kb-others__take h4 { color: #fff; }
+.kb-others .kb-others__take p:not(.kb-stage__tag) { color: rgba(255, 255, 255, 0.82); }
+@media (max-width: 640px) { .kb-others { grid-template-columns: 1fr; } }
+
+/* Airbnb, the closest parallel: a border of light travels round the card */
+@property --kb-spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.kb-others__hero::before { content: ""; position: absolute; inset: 0; padding: 2px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--kb-spin), rgba(91, 63, 166, 0) 0deg, rgba(91, 63, 166, 0) 215deg, #5b3fa6 285deg, #d93a7e 340deg, rgba(217, 58, 126, 0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: kbSpin 4.5s linear infinite; }
+@keyframes kbSpin { to { --kb-spin: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .kb-others__hero::before { animation: none; --kb-spin: 250deg; } }
+
+/* competitor analysis, tightened: listing-page strip and the Airbnb card's screens */
+.kb-ratios { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.kb-ratios .kb-frame { aspect-ratio: 4 / 5; overflow: hidden; }
+.kb-ratios .kb-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.kb-ratios .kb-cap { margin-top: 12px; }
+.kb-ratios .kb-cap b { font-size: 15px; }
+.kb-others__hero { grid-column: span 2; }
+.kb-others__shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.kb-others__shots .kb-frame { border-radius: 10px; overflow: hidden; }
+.kb-others__shots img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .kb-ratios { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .kb-ratios { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .kb-others__hero { grid-column: auto; } .kb-others__shots { grid-template-columns: 1fr; } }
+
+/* a red cross lands on the Instagram card, with a short floating note: editing tools can mislead */
+.kb-others { margin-bottom: 0; padding-bottom: 76px; }
+.kb-flag { position: absolute; inset: 0; pointer-events: none; }
+.kb-flag__x { position: absolute; bottom: -15px; right: -25px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #b3202f; color: #fff; box-shadow: 0 6px 16px rgba(179, 32, 47, 0.35); }
+.kb-flag__x svg { width: 14px; height: 14px; }
+.kb-flag__x::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #b3202f; opacity: 0; }
+.kb-flag__note { position: absolute; top: calc(100% + 28px); left: calc(100% + 10px); width: max-content; max-width: 340px; margin: 0; transform: translateX(-50%); text-align: center; font: 500 15px/1.45 var(--kb-body); color: #b3202f; text-wrap: balance; }
+.kb-page .sa-pre .kb-flag__x, .kb-page .sa-pre .kb-flag__note { opacity: 0; }
+.kb-page .sa-in .kb-flag__x { animation: kbFlagPop 0.55s cubic-bezier(.34, 1.56, .64, 1) calc(var(--sa-d, 0ms) + 900ms) backwards; }
+.kb-page .sa-in .kb-flag__x::after { animation: kbFlagRing 2.4s ease-out calc(var(--sa-d, 0ms) + 1400ms) infinite; }
+.kb-page .sa-in .kb-flag__note { animation: kbFlagIn 0.6s cubic-bezier(.22, 1, .36, 1) calc(var(--sa-d, 0ms) + 1200ms) backwards, kbFlagBob 4s ease-in-out calc(var(--sa-d, 0ms) + 1900ms) infinite; }
+@keyframes kbFlagPop { from { transform: scale(0) rotate(-60deg); opacity: 0; } }
+@keyframes kbFlagRing { 0% { transform: scale(1); opacity: 0.6; } 70%, 100% { transform: scale(2.1); opacity: 0; } }
+@keyframes kbFlagIn { from { opacity: 0; translate: 0 10px; } }
+@keyframes kbFlagBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@media (prefers-reduced-motion: reduce) { .kb-page .sa-in .kb-flag__x::after, .kb-page .sa-in .kb-flag__note { animation: none; } }
+@media (max-width: 640px) { .kb-flag { position: static; } .kb-flag__x { top: -13px; bottom: auto; right: -13px; } .kb-flag__note { position: relative; top: 0; left: 0; transform: none; max-width: none; width: auto; margin-top: 14px; text-align: left; } }
+
+/* the stage cards: the right-hand column is nudged by js/cs4.js, so give the grid room for it */
+@media (min-width: 641px) { .kb-stages { padding-bottom: 36px; } .kb-stages .kb-stage { transform: translateY(var(--par, 0px)); } }
+.kb-others .kb-stage .kb-flag p.kb-flag__note { font: 500 15px/1.45 var(--kb-body); color: #b3202f; }   /* the same dark red as the cross (wins over the card's own paragraph colour) */
+.kb-others__flagged { z-index: 2; }   /* lifts the cross over its neighbour, Adobe Scan, which paints after it */

@@ -287,3 +287,29 @@
   addEventListener('resize', frame);
   frame();
 })();
+
+// ---- case study stage cards: the right-hand column drifts a little out of step with the scroll (a lighter version of the home cards) ----
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.kb-stages .kb-stage'));
+  if (!cards.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wide = matchMedia('(min-width: 641px)');
+  var grid = cards[0].parentElement;
+  var queued = false, cur = null, raf = 0;
+  function target() {
+    if (!wide.matches) return 0;
+    var r = grid.getBoundingClientRect();
+    var p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+    return 44 - p * 76;   // starts 44px lower than the left column, ends 32px higher
+  }
+  function apply(v) { cards.forEach(function (c, i) { c.style.setProperty('--par', i % 2 ? v.toFixed(1) + 'px' : '0px'); }); }
+  function step() {
+    var t = target();
+    cur = cur === null ? t : cur + (t - cur) * 0.1;
+    apply(cur);
+    raf = Math.abs(t - cur) > 0.3 ? requestAnimationFrame(step) : 0;
+  }
+  function frame() { queued = false; if (!raf) raf = requestAnimationFrame(step); }
+  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame);
+  frame();
+})();

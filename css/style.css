@@ -491,6 +491,9 @@ h1, h2, h3, h4 { font-family: var(--font-accent); font-weight: 600; }
 .proj-media--pair img + img { margin-top: 6%; }
 .proj-media--sheet { align-items: center; padding: 0 7%; }
 .proj-media--sheet img { width: 100%; filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.1)); }
+.proj-media--grid { align-items: center; }
+.proj-media--grid img { width: auto; height: 82%; filter: drop-shadow(0 1px 1.5px rgba(42, 28, 84, 0.12)) drop-shadow(0 10px 16px rgba(42, 28, 84, 0.14)); }
+.proj:hover .proj-media--grid img { scale: 1.04; }
 .proj-media--wide { align-items: flex-start; padding-top: 7%; }
 .proj-media--wide img { width: 84%; filter: drop-shadow(0 18px 30px rgba(15, 23, 42, 0.14)); }
 .proj:hover .proj-media--tablet img, .proj:hover .proj-media--pair img, .proj:hover .proj-media--wide img { translate: 0 -8px; }
