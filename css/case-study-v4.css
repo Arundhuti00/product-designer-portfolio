@@ -765,3 +765,9 @@
 @media (min-width: 641px) { .kb-stages { padding-bottom: 36px; } .kb-stages .kb-stage { transform: translateY(var(--par, 0px)); } }
 .kb-others .kb-stage .kb-flag p.kb-flag__note { font: 500 15px/1.45 var(--kb-body); color: #b3202f; }   /* the same dark red as the cross (wins over the card's own paragraph colour) */
 .kb-others__flagged { z-index: 2; }   /* lifts the cross over its neighbour, Adobe Scan, which paints after it */
+
+/* the four stage cards are numbered like the flow above them (1 Upload, 2 Verification, 3 Optimisation, 4 Rendering) */
+.kb-stages { counter-reset: stage; }
+.kb-stages .kb-stage { counter-increment: stage; }
+.kb-stages .kb-stage__tag { display: inline-flex; align-items: center; gap: 8px; }
+.kb-stages .kb-stage__tag::before { content: counter(stage); display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #3f3f46; color: #fff; font: 600 12px/1 var(--kb-head); letter-spacing: 0; }
