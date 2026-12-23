@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Mulish:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css?v=60">
-  <link rel="stylesheet" href="../css/case-study-v4.css?v=67">
+  <link rel="stylesheet" href="../css/case-study-v4.css?v=72">
   <script src="../js/transitions.js?v=5"></script>
   <script src="../js/countup.js?v=3"></script>
-  <script src="../js/cs4.js?v=13" defer></script>
+  <script src="../js/cs4.js?v=14" defer></script>
 </head>
 <body class="kb-page">
   <header class="kb-nav" aria-label="Primary">
@@ -125,15 +125,6 @@
             <p class="kb-text">I stopped looking at individual images and followed one through the systems that processed it before reaching a buyer.</p>
           </div>
 
-          <div class="kb-impact" data-cat="This is the bit that matters.">
-            <p class="kb-impact__text">The key insight</p>
-            <h3 class="kb-impact__title">Quality was checked at the end, not built in.</h3>
-            <div class="kb-impact__body">
-              <p>Each stage worked independently, from broker-led uploads to manual verification and automated rendering.</p>
-              <p>The opportunity was to build quality into every stage, starting with the first upload.</p>
-            </div>
-          </div>
-
           <div class="kb-sub">
             <p class="kb-label">Mapping the image lifecycle</p>
             <h3 class="kb-subtitle">Four stages. Four user groups. No single owner of the end-to-end experience.</h3>
@@ -178,13 +169,21 @@
             </li>
           </ol>
 
+          <div class="kb-impact" data-cat="This is the bit that matters.">
+            <p class="kb-impact__text">The key insight</p>
+            <h3 class="kb-impact__title">Quality was checked at the end, not built in.</h3>
+            <div class="kb-impact__body">
+              <p>Each stage worked independently, from broker-led uploads to manual verification and automated rendering.</p>
+              <p>The opportunity was to build quality into every stage, starting with the first upload.</p>
+            </div>
+          </div>
+
         </section>
 
         <!-- 03 · The process -->
         <section class="kb-section kb-section--feature" id="process" data-toc="The process">
           <div class="kb-sub">
-            <p class="kb-label">What I found</p>
-            <h3 class="kb-subtitle">Housing.com blocked duplicates, but trailed on standardisation of image quality and rendering.</h3>
+            <h3 class="kb-subtitle kb-subtitle--wide">Was this just Housing.com? I compared it with three other portals, then looked beyond real estate.</h3>
           </div>
           <div class="kb-grid kb-grid--3 kb-mid kb-stats">
             <div class="kb-card kb-stat"><strong class="kb-grad">5 vs 1–2</strong><p>aspect ratios per listing page.</p><small>Photo rendering</small></div>
@@ -250,19 +249,17 @@
               <p>It explains the fixes, but shows no sample images.</p>
               <p class="kb-links"><a href="https://help.etsy.com/hc/en-us/articles/115015663347-Requirements-and-Best-Practices-for-Images-in-Your-Etsy-Shop?segment=selling" target="_blank" rel="noopener">Image requirements</a><a href="https://www.etsy.com/seller-handbook/article/the-ultimate-guide-to-product/143986679284" target="_blank" rel="noopener">Photography guide</a></p>
             </li>
-            <li class="kb-card kb-stage kb-others__flagged">
-              <p class="kb-stage__tag">Instagram</p>
-              <h4>Photos matter here.</h4>
-              <p>But heavy filters would erode trust in real estate.</p>
-              <div class="kb-flag">
-                <span class="kb-flag__x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
-                <p class="kb-flag__note">Too many editing tools erode trust. A photo must match the property.</p>
+            <li class="kb-others__pair">
+              <div class="kb-card kb-stage">
+                <p class="kb-stage__tag">Instagram</p>
+                <h4>Photos matter here.</h4>
+                <p>But heavy filters would erode trust in real estate.</p>
               </div>
-            </li>
-            <li class="kb-card kb-stage">
-              <p class="kb-stage__tag">Adobe Scan</p>
-              <h4>Auto-crop, few filters.</h4>
-              <p>Control without extremes.</p>
+              <div class="kb-card kb-stage">
+                <p class="kb-stage__tag">Adobe Scan</p>
+                <h4>Auto-crop, few filters.</h4>
+                <p>Control without extremes.</p>
+              </div>
             </li>
             <li class="kb-card kb-stage">
               <p class="kb-stage__tag">LinkedIn</p>
@@ -298,6 +295,12 @@
             </div>
           </div>
 
+          <div class="kb-card kb-rejected" data-cat="Filters: tempting, and rejected.">
+            <p class="kb-rejected__tag"><span class="kb-rejected__x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Rejected idea</p>
+            <h4>Photo editing tools, beyond the basics.</h4>
+            <p>Cropping and angle correction stay, as they keep the photo’s core look.<br><mark>Filters can make it stop matching the real space, and buyers lose trust.</mark></p>
+          </div>
+
           <div class="kb-sub">
             <p class="kb-label"><span class="kb-ord">2.</span> Preserve</p>
             <h3 class="kb-subtitle">Stop good photos from losing quality.</h3>
@@ -310,16 +313,16 @@
             <h3 class="kb-subtitle">Make every photo look right, everywhere.</h3>
             <p class="kb-text">The rendering rulebook</p>
           </div>
-          <div class="kb-grid kb-grid--3 kb-grid--fill kb-wide" style="--cols: 0.80fr 0.85fr 1.12fr">
-            <figure class="kb-cell">
+          <div class="kb-grid kb-grid--3 kb-grid--fill kb-wide kb-row-even">
+            <figure class="kb-cell" style="--r: 0.8222">
               <div class="kb-frame kb-frame--sheet"><img src="../assets/housing/S3a.jpg?v=3" alt="The rendering rules, part 1: the three canonical ratios (4:3, 16:9, 3:4) and a table of which module uses which ratio" width="1646" height="2002" loading="lazy"></div>
               <figcaption class="kb-cap"><b>Three standard ratios</b><span>4:3, 16:9 and 3:4.</span></figcaption>
             </figure>
-            <figure class="kb-cell">
+            <figure class="kb-cell" style="--r: 0.8476">
               <div class="kb-frame kb-frame--sheet"><img src="../assets/housing/S3b.jpg" alt="The rendering rules, part 2: crop rules, with safe areas and right and wrong crops for exteriors (never crop the roofline) and interiors (keep floor and ceiling)" width="1368" height="1614" loading="lazy"></div>
               <figcaption class="kb-cap"><b>Never crop the roofline</b><span>Keep the floor and ceiling in frame.</span></figcaption>
             </figure>
-            <figure class="kb-cell">
+            <figure class="kb-cell" style="--r: 1.1180">
               <div class="kb-frame kb-frame--sheet"><img src="../assets/housing/S3c.jpg" alt="The rendering rules, part 3: thumb continuity, where the primary image stays the same from the search results page to the property page" width="1364" height="1220" loading="lazy"></div>
               <figcaption class="kb-cap"><b>One cover photo</b><span>From search to property page.</span></figcaption>
             </figure>

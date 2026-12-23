@@ -135,6 +135,7 @@
 .kb-label { font: 400 14px/22.12px var(--kb-body); letter-spacing: -0.005em; color: var(--kb-ink-62); text-align: center; }
 .kb-sub { margin-top: 96px; text-align: center; }
 .kb-subtitle { margin: 14px auto 0; max-width: 472px; font-size: 26px; font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; color: var(--kb-ink); text-wrap: balance; }
+.kb-subtitle.kb-subtitle--wide { max-width: 720px; }
 .kb-sub .kb-label + .kb-subtitle { margin-top: 14px; }
 .kb-ord { font-weight: 700; color: #5b3fa6; }   /* a highlighted number in a label ("1. Prevent"): the site's purple, 7:1 on white */
 .kb-sub > .kb-subtitle:first-child { margin-top: 0; }
@@ -743,31 +744,36 @@
 @media (max-width: 900px) { .kb-ratios { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .kb-ratios { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .kb-others__hero { grid-column: auto; } .kb-others__shots { grid-template-columns: 1fr; } }
 
-/* a red cross lands on the Instagram card, with a short floating note: editing tools can mislead */
-.kb-others { margin-bottom: 0; padding-bottom: 76px; }
-.kb-flag { position: absolute; inset: 0; pointer-events: none; }
-.kb-flag__x { position: absolute; bottom: -15px; right: -25px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #b3202f; color: #fff; box-shadow: 0 6px 16px rgba(179, 32, 47, 0.35); }
-.kb-flag__x svg { width: 14px; height: 14px; }
-.kb-flag__x::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #b3202f; opacity: 0; }
-.kb-flag__note { position: absolute; top: calc(100% + 28px); left: calc(100% + 10px); width: max-content; max-width: 340px; margin: 0; transform: translateX(-50%); text-align: center; font: 500 15px/1.45 var(--kb-body); color: #b3202f; text-wrap: balance; }
-.kb-page .sa-pre .kb-flag__x, .kb-page .sa-pre .kb-flag__note { opacity: 0; }
-.kb-page .sa-in .kb-flag__x { animation: kbFlagPop 0.55s cubic-bezier(.34, 1.56, .64, 1) calc(var(--sa-d, 0ms) + 900ms) backwards; }
-.kb-page .sa-in .kb-flag__x::after { animation: kbFlagRing 2.4s ease-out calc(var(--sa-d, 0ms) + 1400ms) infinite; }
-.kb-page .sa-in .kb-flag__note { animation: kbFlagIn 0.6s cubic-bezier(.22, 1, .36, 1) calc(var(--sa-d, 0ms) + 1200ms) backwards, kbFlagBob 4s ease-in-out calc(var(--sa-d, 0ms) + 1900ms) infinite; }
-@keyframes kbFlagPop { from { transform: scale(0) rotate(-60deg); opacity: 0; } }
-@keyframes kbFlagRing { 0% { transform: scale(1); opacity: 0.6; } 70%, 100% { transform: scale(2.1); opacity: 0; } }
-@keyframes kbFlagIn { from { opacity: 0; translate: 0 10px; } }
-@keyframes kbFlagBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
-@media (prefers-reduced-motion: reduce) { .kb-page .sa-in .kb-flag__x::after, .kb-page .sa-in .kb-flag__note { animation: none; } }
-@media (max-width: 640px) { .kb-flag { position: static; } .kb-flag__x { top: -13px; bottom: auto; right: -13px; } .kb-flag__note { position: relative; top: 0; left: 0; transform: none; max-width: none; width: auto; margin-top: 14px; text-align: left; } }
+/* Instagram + Adobe Scan: one box with the same travelling border as Airbnb, since both show editing kept in check */
+.kb-others__pair { grid-column: span 2; position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding: 14px; border-radius: calc(var(--kb-r-card) + 14px); }
+.kb-others__pair::before { content: ""; position: absolute; inset: 0; padding: 2px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--kb-spin), rgba(91, 63, 166, 0) 0deg, rgba(91, 63, 166, 0) 215deg, #5b3fa6 285deg, #d93a7e 340deg, rgba(217, 58, 126, 0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: kbSpin 4.5s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .kb-others__pair::before { animation: none; --kb-spin: 250deg; } }
+@media (max-width: 640px) { .kb-others__pair { grid-column: auto; grid-template-columns: 1fr; } }
+
+/* a rejected idea: a quiet card, the reason highlighted */
+.kb-rejected { max-width: 640px; margin: 44px auto 0; padding: 24px 28px; text-align: center; }
+.kb-rejected__tag { display: inline-flex; align-items: center; gap: 8px; margin: 0; font: 500 14.5px/20px var(--kb-body); color: #b3202f; }
+.kb-rejected__x { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #b3202f; color: #fff; }
+.kb-rejected__x svg { width: 10px; height: 10px; }
+.kb-rejected h4 { margin: 10px 0 0; font: 600 20px/1.3 var(--kb-head); letter-spacing: -0.015em; color: var(--kb-ink); }
+.kb-rejected p:not(.kb-rejected__tag) { margin: 10px 0 0; font: 400 16px/1.6 var(--kb-body); color: var(--kb-ink-62); }
+.kb-rejected mark { color: var(--kb-ink); font-weight: 600; background: linear-gradient(to top, rgba(217, 58, 126, 0.22) 42%, transparent 42%) no-repeat; background-size: 100% 100%; }
 
 /* the stage cards: the right-hand column is nudged by js/cs4.js, so give the grid room for it */
 @media (min-width: 641px) { .kb-stages { padding-bottom: 36px; } .kb-stages .kb-stage { transform: translateY(var(--par, 0px)); } }
-.kb-others .kb-stage .kb-flag p.kb-flag__note { font: 500 15px/1.45 var(--kb-body); color: #b3202f; }   /* the same dark red as the cross (wins over the card's own paragraph colour) */
-.kb-others__flagged { z-index: 2; }   /* lifts the cross over its neighbour, Adobe Scan, which paints after it */
 
 /* the four stage cards are numbered like the flow above them (1 Upload, 2 Verification, 3 Optimisation, 4 Rendering) */
 .kb-stages { counter-reset: stage; }
 .kb-stages .kb-stage { counter-increment: stage; }
 .kb-stages .kb-stage__tag { display: inline-flex; align-items: center; gap: 8px; }
 .kb-stages .kb-stage__tag::before { content: counter(stage); display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #3f3f46; color: #fff; font: 600 12px/1 var(--kb-head); letter-spacing: 0; }
+
+/* a row of differently shaped pictures at one shared height: each cell grows by its picture's width/height (--r),
+   on top of the 8px its 4px frame border takes, so all the frames line up top and bottom */
+.kb-page .kb-row-even { display: flex; align-items: flex-start; }
+.kb-row-even > .kb-cell { flex: var(--r) 1 8px; }
+@media (max-width: 640px) { .kb-page .kb-row-even { flex-direction: column; align-items: stretch; } .kb-row-even > .kb-cell { flex: none; } }

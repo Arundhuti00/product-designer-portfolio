@@ -80,6 +80,7 @@
     ['.kb-map', 'wipe', 0, 0],
     ['.kb-stage', 'lift', 110, 0],
     ['.kb-hyp', 'lift', 140, 0],
+    ['.kb-rejected', 'lift', 0, 0],
     ['.kb-chip--center', 'rise', 0, 150],
     ['.kb-persona', 'grow', 0, 0],
     ['.kb-point', 'lift', 120, 0],
